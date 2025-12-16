@@ -1,0 +1,33 @@
+import React from 'react';
+
+interface CardProps {
+  title?: string;
+  children: React.ReactNode;
+  className?: string;
+  headerAction?: React.ReactNode;
+}
+
+export const Card: React.FC<CardProps> = ({ title, children, className = '', headerAction }) => {
+  return (
+    <div className={`relative bg-slate-900/60 border border-slate-700/50 backdrop-blur-sm rounded-lg flex flex-col overflow-hidden shadow-[0_0_15px_rgba(0,0,0,0.3)] ${className}`}>
+      {/* Decorative Corner Markers */}
+      <div className="absolute top-0 left-0 w-2 h-2 border-t-2 border-l-2 border-cyan-400 rounded-tl-sm"></div>
+      <div className="absolute top-0 right-0 w-2 h-2 border-t-2 border-r-2 border-cyan-400 rounded-tr-sm"></div>
+      <div className="absolute bottom-0 left-0 w-2 h-2 border-b-2 border-l-2 border-cyan-400 rounded-bl-sm"></div>
+      <div className="absolute bottom-0 right-0 w-2 h-2 border-b-2 border-r-2 border-cyan-400 rounded-br-sm"></div>
+
+      {title && (
+        <div className="flex justify-between items-center px-4 py-3 border-b border-slate-700/50 bg-slate-800/30">
+          <h3 className="text-cyan-400 font-bold text-lg tracking-wider uppercase flex items-center gap-2">
+            <span className="w-1 h-4 bg-cyan-500 rounded-full inline-block"></span>
+            {title}
+          </h3>
+          {headerAction}
+        </div>
+      )}
+      <div className="flex-1 p-4 overflow-hidden relative">
+        {children}
+      </div>
+    </div>
+  );
+};
