@@ -67,7 +67,7 @@ const PIE_COLORS = [COLORS.success, COLORS.secondary, COLORS.warning, COLORS.dan
 
 export const DeviceStatusChart: React.FC<{ data: ChartDataPoint[] }> = ({ data }) => {
     // Calculate total for center text
-    const total = data.reduce((acc, cur) => acc + cur.value, 0);
+    const total = 2
 
     return (
       <ResponsiveContainer width="100%" height="100%">
@@ -95,10 +95,10 @@ export const DeviceStatusChart: React.FC<{ data: ChartDataPoint[] }> = ({ data }
             wrapperStyle={{ fontSize: '11px' }}
             formatter={(value, entry: any) => <span className="text-slate-300 ml-1">{value} <span className="text-slate-500">({entry.payload.value})</span></span>}
           />
-          <text x="50%" y="45%" textAnchor="middle" dominantBaseline="middle" className="fill-slate-400 text-[10px] font-bold">
-            AGV总数
+          <text x="42%" y="45%" textAnchor="middle" dominantBaseline="middle" className="fill-slate-400 text-[10px] font-bold">
+            AGV车总数
           </text>
-          <text x="50%" y="55%" textAnchor="middle" dominantBaseline="middle" className="fill-white text-xl font-bold font-mono">
+          <text x="42%" y="55%" textAnchor="middle" dominantBaseline="middle" className="fill-white text-xl font-bold font-mono">
             {total}
           </text>
         </PieChart>

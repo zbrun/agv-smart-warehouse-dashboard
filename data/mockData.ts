@@ -16,7 +16,7 @@ export const deviceStatusData: ChartDataPoint[] = [
 
 export const efficiencyData: ChartDataPoint[] = Array.from({ length: 12 }, (_, i) => ({
   name: `${i * 2}:00`,
-  value: 85 + Math.floor(Math.random() * 15), // Efficiency
+  value: 50 + Math.floor(Math.random() * 205), // Efficiency
   value2: Math.floor(Math.random() * 5), // Fault rate
 }));
 

@@ -55,15 +55,15 @@ const App: React.FC = () => {
              <Card title="库存容量状态" className="flex-[0.4]">
                 <InventoryRadialChart used={8450} total={12000} />
              </Card>
-             <Card title="车辆任务对比 (近7天)" className="flex-[0.6]">
+             <Card title="车辆任务对比" className="flex-[0.6]">
                 <VehicleComparisonChart data={vehicleComparisonData} />
              </Card>
           </div>
         </div>
 
         {/* 4. Bottom Section - Swapped to Efficiency Trend, Task List removed */}
-        <div className="flex-[0.6] min-h-0 flex flex-col">
-           <Card title="任务执行效率趋势" className="h-full" headerAction={<div className="flex gap-2 text-[10px]"><span className="flex items-center gap-1"><div className="w-1.5 h-1.5 bg-emerald-500 rounded-full"></div> 效率 %</span><span className="flex items-center gap-1"><div className="w-1.5 h-1.5 bg-red-500 rounded-full"></div> 故障率 %</span></div>}>
+        <div className="flex-[0.5] min-h-0 flex flex-col">
+           <Card title="日内出入库趋势" className="h-full" headerAction={<div className="flex gap-2 text-[10px]"><span className="flex items-center gap-1"><div className="w-1.5 h-1.5 bg-emerald-500 rounded-full"></div> 效率 %</span><span className="flex items-center gap-1"><div className="w-1.5 h-1.5 bg-red-500 rounded-full"></div> 故障率 %</span></div>}>
               <EfficiencyChart data={efficiencyData} />
            </Card>
         </div>

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Database, MonitorCheck } from 'lucide-react';
+import { MonitorCheck } from 'lucide-react';
 
 export const Header: React.FC = () => {
   const [time, setTime] = useState(new Date());
@@ -18,12 +18,12 @@ export const Header: React.FC = () => {
       </div>
 
       <div className="flex items-center gap-4">
-        <div className="p-2 bg-cyan-500/10 rounded border border-cyan-500/30">
-           <Database className="w-6 h-6 text-cyan-400" />
+        <div className="p-2">
+           <img src="/image/256x256.png" className="w-6 h-6" />
         </div>
         <div>
           <h1 className="text-xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-white to-cyan-400 uppercase">
-            WMS 智能车间管理系统
+            WCS 智能车间管理系统
           </h1>
           <p className="text-[10px] text-slate-400 tracking-widest">AGV 中央监控大屏</p>
         </div>
