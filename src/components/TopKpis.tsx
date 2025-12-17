@@ -18,7 +18,7 @@ const KpiCard: React.FC<{
                 {subValue && <span className="text-xs text-slate-500">{subValue}</span>}
             </div>
         </div>
-        <div className={`p-2.5 rounded-lg bg-opacity-10 border border-opacity-20 ${color.replace('text-', 'bg-').replace('text-', 'border-')}`}>
+        <div className={`p-2.5 rounded-lg bg-opacity-10 border border-opacity-20 ${color}`}>
             {React.cloneElement(icon as React.ReactElement<{ className?: string }>, { className: `w-7 h-7 ${color}` })}
         </div>
     </div>
