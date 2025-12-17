@@ -96,10 +96,10 @@ export const DeviceStatusChart: React.FC<{ data: ChartDataPoint[] }> = ({ data }
             formatter={(value, entry: any) => <span className="text-slate-300 ml-1">{value} <span className="text-slate-500">({entry.payload.value})</span></span>}
           />
           <text x="42%" y="45%" textAnchor="middle" dominantBaseline="middle" className="fill-slate-400 text-[10px] font-bold">
-            AGV车总数
+            库位总数
           </text>
           <text x="42%" y="55%" textAnchor="middle" dominantBaseline="middle" className="fill-white text-xl font-bold font-mono">
-            {total}
+            {79}
           </text>
         </PieChart>
       </ResponsiveContainer>

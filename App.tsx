@@ -35,7 +35,7 @@ const App: React.FC = () => {
           
           {/* Left Column: Device Status & Operational Stats */}
           <div className="col-span-3 flex flex-col gap-4">
-            <Card title="AGV 实时状态" className="flex-[0.5]">
+            <Card title="库位实时状态" className="flex-[0.5]">
                <DeviceStatusChart data={deviceStatusData} />
             </Card>
             <Card title="运行状态统计" className="flex-[0.5]">
