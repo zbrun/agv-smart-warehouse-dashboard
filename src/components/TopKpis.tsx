@@ -1,5 +1,5 @@
 import React from 'react';
-import { ClipboardList, CheckCircle, TrendingUp, AlertOctagon } from 'lucide-react';
+import { ClipboardList, CircleCheckBig, TrendingUp, AlertOctagon } from 'lucide-react';
 
 const KpiCard: React.FC<{ 
     label: string; 
@@ -38,7 +38,7 @@ export const TopKpis: React.FC = () => {
                 label="任务完成数" 
                 value="982" 
                 subValue="完成率 78%"
-                icon={<CheckCircle />} 
+                icon={<CircleCheckBig />} 
                 color="text-emerald-500" 
             />
             <KpiCard 
