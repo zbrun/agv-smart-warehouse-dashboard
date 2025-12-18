@@ -82,39 +82,68 @@ export const DeviceStatusChart: React.FC<{ data: ChartDataPoint[] }> = ({ data }
     const total = 2
 
     return (
-      <ResponsiveContainer width="100%" height="100%">
-        <PieChart>
-          <Pie
-            data={data}
-            cx="50%"
-            cy="50%"
-            innerRadius={55}
-            outerRadius={75}
-            paddingAngle={5}
-            dataKey="value"
-            stroke="none"
-          >
-            {data.map((entry, index) => (
-              <Cell key={`cell-${index}`} fill={PIE_COLORS[index % PIE_COLORS.length]} />
-            ))}
-          </Pie>
-          <Tooltip content={<CustomTooltip />} />
-          <Legend 
-            layout="vertical" 
-            verticalAlign="middle" 
-            align="right"
-            iconType="circle"
-            wrapperStyle={{ fontSize: '11px' }}
-            formatter={(value, entry: any) => <span className="text-slate-300 ml-1">{value} <span className="text-slate-500">({entry.payload.value})</span></span>}
-          />
-          <text x="41%" y="45%" textAnchor="middle" dominantBaseline="middle" className="fill-slate-400 text-[10px] font-bold">
-            库位总数
-          </text>
-          <text x="41%" y="55%" textAnchor="middle" dominantBaseline="middle" className="fill-white text-xl font-bold font-mono">
-            {79}
-          </text>
-        </PieChart>
-      </ResponsiveContainer>
+      <div className="flex w-full h-full">
+          <div className ="flex-1 flex justify-center items-center">
+              <ResponsiveContainer width="100%" height="100%">
+          <PieChart>
+            <Pie
+              data={data}
+              cx="50%"
+              cy="50%"
+              innerRadius={55}
+              outerRadius={75}
+              paddingAngle={5}
+              dataKey="value"
+              stroke="none"
+            >
+              {data.map((entry, index) => (
+                <Cell key={`cell-${index}`} fill={PIE_COLORS[index % PIE_COLORS.length]} />
+              ))}
+            </Pie>
+            <Tooltip content={<CustomTooltip />} />
+                {/* 中心文字 */}
+                   <text
+                  x="50%"
+                  y="60%"
+                  textAnchor="middle"
+                  dominantBaseline="middle"
+                  fill="#94a3b8"
+                  fontSize={12}
+                >
+                  总仓位
+                </text>
+              <text
+                x="50%"
+                y="48%"
+                textAnchor="middle"
+                dominantBaseline="middle"
+                fill="#fff"
+                fontSize={18}
+                fontWeight="bold"
+              >
+                {total}
+              </text>
+          </PieChart>
+              </ResponsiveContainer>
+          </div>
+          <div className="w-[120px] flex items-center">
+            <ul className="space-y-2 text-xs">
+              {data.map((item, i) => (
+                <li key={i} className="flex items-center text-slate-300">
+                  <span
+                    className="w-2 h-2 rounded-full mr-2"
+                    style={{ background: PIE_COLORS[i] }}
+                  />
+                  {item.name}
+                  <span className="ml-1 text-slate-500">
+                    ({item.value})
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+      </div>
+      
     );
 };
 

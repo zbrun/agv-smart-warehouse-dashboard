@@ -8,11 +8,9 @@ export const inOutData: ChartDataPoint[] = Array.from({ length: 28 }, (_, i) => 
 }));
 
 export const deviceStatusData: ChartDataPoint[] = [
-  { name: '运行中', value: 12 },
-  { name: '空闲', value: 5 },
-  { name: '充电中', value: 3 },
-  { name: '故障', value: 1 },
-  { name: '离线', value: 2 },
+  { name: '空仓', value: 12 },
+  { name: '半仓', value: 5 },
+  { name: '满仓', value: 3 },
 ];
 
 export const efficiencyData: ChartDataPoint[] = Array.from({ length: 12 }, (_, i) => ({
