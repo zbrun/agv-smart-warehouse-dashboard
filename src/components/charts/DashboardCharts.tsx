@@ -67,19 +67,55 @@ export const InOutBoundChart: React.FC<{ data: ChartDataPoint[] }> = ({ data }) 
         cursor={{fill: 'rgba(255,255,255,0.05)'}} 
       />
       <Legend verticalAlign="top" height={36} iconType="rect" wrapperStyle={{ fontSize: '12px' }} />
-      <Bar dataKey="value" name="红色海绵" fill={COLORS.danger} radius={[2, 2, 0, 0]} maxBarSize={25} stackId="a" />
-      <Bar dataKey="value2" name="蓝色海绵" fill={COLORS.primary} radius={[2, 2, 0, 0]} maxBarSize={25} stackId="a" />
-      <Bar dataKey="value3" name="黄色海绵" fill={COLORS.warning} radius={[2, 2, 0, 0]} maxBarSize={25} stackId="a" />
+      <Bar 
+        dataKey="value" 
+        name="红色海绵" 
+        fill={COLORS.danger} 
+        radius={[2, 2, 0, 0]} 
+        maxBarSize={25} 
+        stackId="a" 
+        label={{ 
+          position: 'center', 
+          formatter: (value) => value, 
+          style: { fontSize: 10, fill: '#ffffff', fontWeight: 'bold' } 
+        }} 
+      />
+      <Bar 
+        dataKey="value2" 
+        name="蓝色海绵" 
+        fill={COLORS.primary} 
+        radius={[2, 2, 0, 0]} 
+        maxBarSize={25} 
+        stackId="a" 
+        label={{ 
+          position: 'center', 
+          formatter: (value) => value, 
+          style: { fontSize: 10, fill: '#ffffff', fontWeight: 'bold' } 
+        }} 
+      />
+      <Bar 
+        dataKey="value3" 
+        name="黄色海绵" 
+        fill={COLORS.warning} 
+        radius={[2, 2, 0, 0]} 
+        maxBarSize={25} 
+        stackId="a" 
+        label={{ 
+          position: 'center', 
+          formatter: (value) => value, 
+          style: { fontSize: 10, fill: '#ffffff', fontWeight: 'bold' } 
+        }} 
+      />
     </BarChart>
   </ResponsiveContainer>
 );
 
 // --- 2. Device Status Pie Chart ---
-const PIE_COLORS = [COLORS.success, COLORS.secondary, COLORS.warning, COLORS.danger, COLORS.text];
+const PIE_COLORS = [COLORS.primary, COLORS.warning, COLORS.danger];
 
 export const DeviceStatusChart: React.FC<{ data: ChartDataPoint[] }> = ({ data }) => {
     // Calculate total for center text
-    const total = 2
+    const total = 28
 
     return (
       <div className="flex w-full h-full">
@@ -90,9 +126,9 @@ export const DeviceStatusChart: React.FC<{ data: ChartDataPoint[] }> = ({ data }
               data={data}
               cx="50%"
               cy="50%"
-              innerRadius={55}
-              outerRadius={75}
-              paddingAngle={5}
+              innerRadius={60}
+              outerRadius={85}
+              paddingAngle={8}
               dataKey="value"
               stroke="none"
             >
