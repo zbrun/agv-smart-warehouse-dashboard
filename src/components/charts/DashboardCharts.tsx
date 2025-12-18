@@ -128,7 +128,7 @@ export const DeviceStatusChart: React.FC<{ data: ChartDataPoint[] }> = ({ data }
               cy="50%"
               innerRadius={60}
               outerRadius={85}
-              paddingAngle={8}
+              paddingAngle={5}
               dataKey="value"
               stroke="none"
             >
