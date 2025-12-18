@@ -45,7 +45,7 @@ const App: React.FC = () => {
 
           {/* Center Column: Swapped to In/Out Stats (renamed) */}
           <div className="col-span-6 flex flex-col">
-             <Card title="库位出入库统计" className="h-full" headerAction={<button className="text-cyan-400 hover:text-white"><MoreHorizontal size={18} /></button>}>
+             <Card title="库位海绵统计" className="h-full" headerAction={<button className="text-cyan-400 hover:text-white"><MoreHorizontal size={18} /></button>}>
                 <InOutBoundChart data={inOutData} />
              </Card>
           </div>

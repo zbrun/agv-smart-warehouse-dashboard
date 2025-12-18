@@ -1,9 +1,10 @@
 import { ChartDataPoint } from '../types';
 
-export const inOutData: ChartDataPoint[] = Array.from({ length: 24 }, (_, i) => ({
-  name: `${i}:00`,
-  value: Math.floor(Math.random() * 50) + 20, // Inbound
-  value2: Math.floor(Math.random() * 40) + 30, // Outbound
+export const inOutData: ChartDataPoint[] = Array.from({ length: 28 }, (_, i) => ({
+  name: `工位${i + 1}`,
+  value: Math.floor(Math.random() * 30) + 5, // 红色海绵数量
+  value2: Math.floor(Math.random() * 30) + 5, // 蓝色海绵数量
+  value3: Math.floor(Math.random() * 30) + 5, // 黄色海绵数量
 }));
 
 export const deviceStatusData: ChartDataPoint[] = [

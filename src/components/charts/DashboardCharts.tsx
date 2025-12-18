@@ -37,28 +37,40 @@ const CustomTooltip = ({ active, payload, label }: any) => {
   return null;
 };
 
-// --- 1. Inbound/Outbound Line Chart ---
+// --- 1. Inbound/Outbound Stacked Bar Chart ---
 export const InOutBoundChart: React.FC<{ data: ChartDataPoint[] }> = ({ data }) => (
   <ResponsiveContainer width="100%" height="100%">
-    <AreaChart data={data} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-      <defs>
-        <linearGradient id="colorIn" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="5%" stopColor={COLORS.primary} stopOpacity={0.3}/>
-          <stop offset="95%" stopColor={COLORS.primary} stopOpacity={0}/>
-        </linearGradient>
-        <linearGradient id="colorOut" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="5%" stopColor={COLORS.accent} stopOpacity={0.3}/>
-          <stop offset="95%" stopColor={COLORS.accent} stopOpacity={0}/>
-        </linearGradient>
-      </defs>
+    <BarChart 
+      data={data} 
+      margin={{ top: 20, right: 10, left: -20, bottom: 40 }} 
+    >
       <CartesianGrid strokeDasharray="3 3" stroke={COLORS.grid} opacity={0.3} vertical={false} />
-      <XAxis dataKey="name" stroke={COLORS.text} tick={{ fontSize: 10 }} tickLine={false} axisLine={false} />
-      <YAxis stroke={COLORS.text} tick={{ fontSize: 10 }} tickLine={false} axisLine={false} />
-      <Tooltip content={<CustomTooltip />} />
-      <Legend verticalAlign="top" height={36} iconType="circle" wrapperStyle={{ fontSize: '12px' }} />
-      <Area type="monotone" dataKey="value" name="入库数量" stroke={COLORS.primary} strokeWidth={2} fillOpacity={1} fill="url(#colorIn)" activeDot={{ r: 6 }} />
-      <Area type="monotone" dataKey="value2" name="出库数量" stroke={COLORS.accent} strokeWidth={2} fillOpacity={1} fill="url(#colorOut)" activeDot={{ r: 6 }} />
-    </AreaChart>
+      <XAxis 
+        dataKey="name" 
+        stroke={COLORS.text} 
+        tick={{ fontSize: 10 }} 
+        tickLine={false} 
+        axisLine={false} 
+        interval={0} // 显示所有刻度
+        angle={-45} // 旋转刻度标签
+        textAnchor="end" // 文本锚点
+        height={50} // 增加x轴高度以容纳旋转的标签
+      />
+      <YAxis 
+        stroke={COLORS.text} 
+        tick={{ fontSize: 10 }} 
+        tickLine={false} 
+        axisLine={false} 
+      />
+      <Tooltip 
+        content={<CustomTooltip />} 
+        cursor={{fill: 'rgba(255,255,255,0.05)'}} 
+      />
+      <Legend verticalAlign="top" height={36} iconType="rect" wrapperStyle={{ fontSize: '12px' }} />
+      <Bar dataKey="value" name="红色海绵" fill={COLORS.danger} radius={[2, 2, 0, 0]} maxBarSize={25} stackId="a" />
+      <Bar dataKey="value2" name="蓝色海绵" fill={COLORS.primary} radius={[2, 2, 0, 0]} maxBarSize={25} stackId="a" />
+      <Bar dataKey="value3" name="黄色海绵" fill={COLORS.warning} radius={[2, 2, 0, 0]} maxBarSize={25} stackId="a" />
+    </BarChart>
   </ResponsiveContainer>
 );
 
@@ -95,10 +107,10 @@ export const DeviceStatusChart: React.FC<{ data: ChartDataPoint[] }> = ({ data }
             wrapperStyle={{ fontSize: '11px' }}
             formatter={(value, entry: any) => <span className="text-slate-300 ml-1">{value} <span className="text-slate-500">({entry.payload.value})</span></span>}
           />
-          <text x="42%" y="45%" textAnchor="middle" dominantBaseline="middle" className="fill-slate-400 text-[10px] font-bold">
+          <text x="41%" y="45%" textAnchor="middle" dominantBaseline="middle" className="fill-slate-400 text-[10px] font-bold">
             库位总数
           </text>
-          <text x="42%" y="55%" textAnchor="middle" dominantBaseline="middle" className="fill-white text-xl font-bold font-mono">
+          <text x="41%" y="55%" textAnchor="middle" dominantBaseline="middle" className="fill-white text-xl font-bold font-mono">
             {79}
           </text>
         </PieChart>
