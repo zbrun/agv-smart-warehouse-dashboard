@@ -42,7 +42,7 @@ export const InOutBoundChart: React.FC<{ data: ChartDataPoint[] }> = ({ data }) 
   <ResponsiveContainer width="100%" height="100%">
     <BarChart 
       data={data} 
-      margin={{ top: 20, right: 10, left: -20, bottom: 40 }} 
+      margin={{ top: 10, right: 10, left: -10, bottom: 10 }} 
     >
       <CartesianGrid strokeDasharray="3 3" stroke={COLORS.grid} opacity={0.3} vertical={false} />
       <XAxis 
@@ -115,7 +115,7 @@ const PIE_COLORS = [COLORS.primary, COLORS.warning, COLORS.danger];
 
 export const DeviceStatusChart: React.FC<{ data: ChartDataPoint[] }> = ({ data }) => {
     // Calculate total for center text
-    const total = 28
+    const total = data.reduce((sum, item) => sum + (item.value || 0), 0);
 
     return (
       <div className="flex w-full h-full">
@@ -250,4 +250,39 @@ export const InventoryRadialChart: React.FC<{ used: number, total: number }> = (
          </div>
       </div>
   )
-}
+};
+
+// --- 6. AGV Historical Task Trend Line Chart ---
+export const CarTaskTrendChart: React.FC<{ data: ChartDataPoint[] }> = ({ data }) => (
+  <ResponsiveContainer width="100%" height="100%">
+    <LineChart data={data} margin={{ top: 20, right: 20, left: -20, bottom: 0 }}>
+      <CartesianGrid strokeDasharray="3 3" stroke={COLORS.grid} opacity={0.3} vertical={false} />
+      <XAxis 
+        dataKey="time" 
+        stroke={COLORS.text} 
+        tick={{ fontSize: 10 }} 
+        tickLine={false} 
+        axisLine={false} 
+      />
+      <YAxis 
+        stroke={COLORS.text} 
+        tick={{ fontSize: 10 }} 
+        tickLine={false} 
+        axisLine={false} 
+      />
+      <Tooltip 
+        content={<CustomTooltip />} 
+        cursor={{fill: 'rgba(255,255,255,0.05)'}} 
+      />
+      <Line 
+        type="monotone" 
+        dataKey="value" 
+        name="AGV完成任务数" 
+        stroke={COLORS.primary} 
+        strokeWidth={3} 
+        dot={{ r: 4, fill: COLORS.primary, strokeWidth: 2, stroke: '#0f172a' }} 
+        activeDot={{ r: 6, fill: '#ffffff', stroke: COLORS.primary, strokeWidth: 2 }} 
+      />
+    </LineChart>
+  </ResponsiveContainer>
+);

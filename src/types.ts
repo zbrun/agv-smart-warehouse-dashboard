@@ -1,7 +1,8 @@
 import React from 'react';
 
 export interface ChartDataPoint {
-  name: string;
+  name?: string;
+  time?: string;
   value: number;
   value2?: number;
   value3?: number;
