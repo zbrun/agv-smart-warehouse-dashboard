@@ -186,14 +186,14 @@ export const DeviceStatusChart: React.FC<{ data?: ChartDataPoint[] }> = ({ data 
 // --- 3. Efficiency Trend Chart ---
 export const EfficiencyChart: React.FC<{ data: ChartDataPoint[] }> = ({ data }) => (
   <ResponsiveContainer width="100%" height="100%">
-    <LineChart data={data} margin={{ top: 20, right: 20, left: -20, bottom: 0 }}>
+    <LineChart data={data.map(d => ({ ...d, name:`${d.name}：00`}))} margin={{ top: 20, right: 20, left: -20, bottom: 0 }}>
       <CartesianGrid strokeDasharray="3 3" stroke={COLORS.grid} opacity={0.3} vertical={false} />
       <XAxis dataKey="name" stroke={COLORS.text} tick={{ fontSize: 10 }} tickLine={false} axisLine={false} />
       <YAxis stroke={COLORS.text} tick={{ fontSize: 10 }} tickLine={false} axisLine={false} domain={[0, 100]} />
       <Tooltip content={<CustomTooltip />} />
       <Legend verticalAlign="top" height={36} wrapperStyle={{ fontSize: '12px' }} />
       <Line type="monotone" dataKey="value" name="执行效率 %" stroke={COLORS.success} strokeWidth={3} dot={false} activeDot={{ r: 8 }} />
-      <Line type="monotone" dataKey="value2" name="故障率 %" stroke={COLORS.danger} strokeWidth={2} dot={false} strokeDasharray="5 5" />
+      <Line type="monotone" dataKey="value1" name="故障率 %" stroke={COLORS.danger} strokeWidth={2} dot={false} strokeDasharray="5 5" />
     </LineChart>
   </ResponsiveContainer>
 );
@@ -201,14 +201,14 @@ export const EfficiencyChart: React.FC<{ data: ChartDataPoint[] }> = ({ data }) 
 // --- 4. Two Car Comparison Bar Chart ---
 export const VehicleComparisonChart: React.FC<{ data: ChartDataPoint[] }> = ({ data }) => (
   <ResponsiveContainer width="100%" height="100%">
-    <BarChart data={data} margin={{ top: 20, right: 10, left: -20, bottom: 5 }}>
+    <BarChart data={data.slice(-7)} margin={{ top: 20, right: 10, left: -20, bottom: 5 }}>
       <CartesianGrid strokeDasharray="3 3" stroke={COLORS.grid} opacity={0.2} vertical={false} />
       <XAxis dataKey="name" stroke={COLORS.text} tick={{ fontSize: 10 }} axisLine={false} tickLine={false} />
       <YAxis stroke={COLORS.text} tick={{ fontSize: 10 }} axisLine={false} tickLine={false} />
       <Tooltip content={<CustomTooltip />} cursor={{fill: 'rgba(255,255,255,0.05)'}} />
       <Legend verticalAlign="top" iconType="rect" wrapperStyle={{ fontSize: '11px' }} />
       <Bar dataKey="value" name="1号车" fill={COLORS.primary} radius={[4, 4, 0, 0]} maxBarSize={30} />
-      <Bar dataKey="value2" name="2号车" fill={COLORS.secondary} radius={[4, 4, 0, 0]} maxBarSize={30} />
+      <Bar dataKey="value1" name="2号车" fill={COLORS.secondary} radius={[4, 4, 0, 0]} maxBarSize={30} />
     </BarChart>
   </ResponsiveContainer>
 );

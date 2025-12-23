@@ -24,33 +24,63 @@ const StatItem: React.FC<StatItemProps> = ({ label, value, unit, icon, color }) 
   </div>
 );
 
-export const OperationalStats: React.FC = () => {
+interface OperationalStatsProps {
+  totalChargingSeconds: number;
+  totalRunningSeconds: number;
+  avgFaultDurationSeconds: number;
+  totalOnlineSeconds: number;
+}
+
+// Helper function to convert seconds to hours
+const secondsToHours = (seconds: number): string => {
+  const hours = Math.floor(seconds / 3600);
+  return hours.toLocaleString();
+};
+
+// Helper function to convert seconds to minutes
+const secondsToMinutes = (seconds: number): string => {
+  const minutes = Math.floor(seconds / 60);
+  return minutes.toLocaleString();
+};
+
+// Helper function to convert seconds to days
+const secondsToDays = (seconds: number): string => {
+  const days = Math.floor(seconds / (3600 * 24));
+  return days.toLocaleString();
+};
+
+export const OperationalStats: React.FC<OperationalStatsProps> = ({ 
+  totalChargingSeconds, 
+  totalRunningSeconds, 
+  avgFaultDurationSeconds, 
+  totalOnlineSeconds 
+}) => {
   return (
     <div className="grid grid-cols-2 gap-3 h-full content-center">
       <StatItem 
         label="累计充电时长" 
-        value="482" 
+        value={secondsToHours(totalChargingSeconds)} 
         unit="h" 
         icon={<BatteryCharging />} 
         color="text-emerald-400" 
       />
       <StatItem 
         label="累计运行时长" 
-        value="2,140" 
+        value={secondsToHours(totalRunningSeconds)} 
         unit="h" 
         icon={<Clock />} 
         color="text-blue-400" 
       />
       <StatItem 
         label="故障平均时长" 
-        value="12" 
+        value={secondsToMinutes(avgFaultDurationSeconds)} 
         unit="min" 
         icon={<AlertTriangle />} 
         color="text-red-400" 
       />
       <StatItem 
         label="在线累计时长" 
-        value="165" 
+        value={secondsToDays(totalOnlineSeconds)} 
         unit="d" 
         icon={<Wifi />} 
         color="text-cyan-400" 

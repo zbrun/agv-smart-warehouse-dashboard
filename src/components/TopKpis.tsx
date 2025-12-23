@@ -24,7 +24,7 @@ const KpiCard: React.FC<{
     </div>
 );
 
-export const TopKpis: React.FC<{ total: number; finish: number; error: number; errtotal?: number; avgday: number }> = ({ total, finish, error,errtotal ,avgday }) => {
+export const TopKpis: React.FC<{ total: number; finish: number; error: number; errtotal?: number; avgday: number }> = ({ total, finish,errtotal ,avgday }) => {
     // 计算完成率
     const completionRate = total > 0 ? Math.round((finish / total) * 100) : 0;
     

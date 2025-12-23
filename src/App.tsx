@@ -35,7 +35,7 @@ const App: React.FC = () => {
     daily: [],
     inOut: [],
     deviceStatus: [],
-    connect: 0,
+    connect: 10000,
     run: 0,
     charge: 0,
     error: 0,
@@ -54,7 +54,6 @@ const App: React.FC = () => {
         console.error('获取数据失败:', error);
       }
     };
-
     loadData();
   }, []);
   return (
@@ -84,7 +83,12 @@ const App: React.FC = () => {
             </Card>
             {/* agv车运行状态 */}
             <Card title="运行状态统计" className="flex-[0.5]">
-               <OperationalStats />
+               <OperationalStats 
+                 totalChargingSeconds={apiData.charge} 
+                 totalRunningSeconds={apiData.run} 
+                 avgFaultDurationSeconds={apiData.error} 
+                 totalOnlineSeconds={apiData.connect} 
+               />
             </Card>
           </div>
 
@@ -101,7 +105,7 @@ const App: React.FC = () => {
                 <InventoryRadialChart used={8450} total={12000} />
              </Card>
              <Card title="车辆任务对比" className="flex-[0.6]">
-                <VehicleComparisonChart data={apiData.daily} />
+                <VehicleComparisonChart data={apiData.weekly} />
              </Card>
           </div>
         </div>
@@ -109,7 +113,7 @@ const App: React.FC = () => {
         {/* 4. Bottom Section - Swapped to Efficiency Trend, Task List removed */}
         <div className="flex-[0.5] min-h-0 flex flex-col">
            <Card title="日内出入库趋势" className="h-full" headerAction={<div className="flex gap-2 text-[10px]"><span className="flex items-center gap-1"><div className="w-1.5 h-1.5 bg-emerald-500 rounded-full"></div> 效率 %</span><span className="flex items-center gap-1"><div className="w-1.5 h-1.5 bg-red-500 rounded-full"></div> 故障率 %</span></div>}>
-              <EfficiencyChart data={apiData.weekly} />
+              <EfficiencyChart data={apiData.daily} />
            </Card>
         </div>
 

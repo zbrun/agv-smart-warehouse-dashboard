@@ -13,6 +13,10 @@ interface CarReportResponse {
     charge: number;
     error: number;
     avgday: number;
+    totalChargingHours: number;
+    totalRunningHours: number;
+    avgFaultDurationMinutes: number;
+    totalOnlineDays: number;
   };
 }
 
@@ -27,6 +31,10 @@ interface ParsedCarReportData {
   charge: number;
   error: number;
   avgday: number;
+  totalChargingHours: number;
+  totalRunningHours: number;
+  avgFaultDurationMinutes: number;
+  totalOnlineDays: number;
 }
 
 // API URL
@@ -51,18 +59,6 @@ export const fetchCarReportData = async (): Promise<ParsedCarReportData> => {
     
     return parsedData;
   } catch (error) {
-    console.error('Error fetching car report data:', error);
-    // Return default data if API fails
-    return {
-      total: 0,
-      finish: 0,
-      weekly: [],
-      daily: [],
-      connect: 0,
-      run: 0,
-      charge: 0,
-      error: 0,
-      avgday: 0
-    };
+    throw error;
   }
 };
