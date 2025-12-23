@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Header } from './components/Header';
 import { TopKpis } from './components/TopKpis';
 import { Card } from './components/Card';
@@ -10,15 +10,51 @@ import {
   VehicleComparisonChart,
   InventoryRadialChart
 } from './components/charts/DashboardCharts';
-import { 
-  inOutData, 
-  deviceStatusData, 
-  efficiencyData, 
-  vehicleComparisonData 
-} from './data/mockData';
+import { fetchCarReportData } from './services/api';
 import { MoreHorizontal } from 'lucide-react';
+import { ChartDataPoint } from './types';
 
 const App: React.FC = () => {
+  const [apiData, setApiData] = useState<{
+    total: number;
+    finish: number;
+    weekly: ChartDataPoint[];
+    daily: ChartDataPoint[];
+    inOut: ChartDataPoint[];
+    deviceStatus: ChartDataPoint[];
+    connect: number;
+    run: number;
+    charge: number;
+    error: number;
+    avgday: number;
+  }>({
+    total: 0,
+    finish: 0,
+    weekly: [],
+    daily: [],
+    inOut: [],
+    deviceStatus: [],
+    connect: 0,
+    run: 0,
+    charge: 0,
+    error: 0,
+    avgday: 0
+  });
+
+  // Fetch data when component mounts and print to console
+  useEffect(() => {
+    const loadData = async () => {
+      try {
+        const data = await fetchCarReportData();
+        console.log('API数据获取成功:', data);
+        setApiData(data);
+      } catch (error) {
+        console.error('获取数据失败:', error);
+      }
+    };
+
+    loadData();
+  }, []);
   return (
     <div className="h-screen w-screen bg-[#020617] text-slate-200 flex flex-col overflow-hidden selection:bg-cyan-500/30">
       
@@ -28,16 +64,17 @@ const App: React.FC = () => {
       <main className="flex-1 p-4 flex flex-col gap-4 overflow-hidden">
         
         {/* 2. Top KPI Cards - Fixed Height */}
-        <TopKpis />
+        <TopKpis data = {apiData.total}/>
 
         {/* 3. Middle Section - Fills available space (approx 55%) */}
         <div className="flex-1 min-h-0 grid grid-cols-12 gap-4">
           
-          {/* Left Column: Device Status & Operational Stats */}
+          {/* 比例图 */}
           <div className="col-span-3 flex flex-col gap-4">
             <Card title="库位实时状态" className="flex-[0.5]">
-               <DeviceStatusChart data={deviceStatusData} />
+               <DeviceStatusChart data={apiData.deviceStatus} />
             </Card>
+            {/* agv车运行状态 */}
             <Card title="运行状态统计" className="flex-[0.5]">
                <OperationalStats />
             </Card>
@@ -46,7 +83,7 @@ const App: React.FC = () => {
           {/* Center Column: Swapped to In/Out Stats (renamed) */}
           <div className="col-span-6 flex flex-col">
              <Card title="库位海绵统计" className="h-full" headerAction={<button className="text-cyan-400 hover:text-white"><MoreHorizontal size={18} /></button>}>
-                <InOutBoundChart data={inOutData} />
+                <InOutBoundChart data={apiData.inOut} />
              </Card>
           </div>
 
@@ -56,7 +93,7 @@ const App: React.FC = () => {
                 <InventoryRadialChart used={8450} total={12000} />
              </Card>
              <Card title="车辆任务对比" className="flex-[0.6]">
-                <VehicleComparisonChart data={vehicleComparisonData} />
+                <VehicleComparisonChart data={apiData.daily} />
              </Card>
           </div>
         </div>
@@ -64,7 +101,7 @@ const App: React.FC = () => {
         {/* 4. Bottom Section - Swapped to Efficiency Trend, Task List removed */}
         <div className="flex-[0.5] min-h-0 flex flex-col">
            <Card title="日内出入库趋势" className="h-full" headerAction={<div className="flex gap-2 text-[10px]"><span className="flex items-center gap-1"><div className="w-1.5 h-1.5 bg-emerald-500 rounded-full"></div> 效率 %</span><span className="flex items-center gap-1"><div className="w-1.5 h-1.5 bg-red-500 rounded-full"></div> 故障率 %</span></div>}>
-              <EfficiencyChart data={efficiencyData} />
+              <EfficiencyChart data={apiData.weekly} />
            </Card>
         </div>
 
