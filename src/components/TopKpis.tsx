@@ -36,10 +36,9 @@ export const TopKpis: React.FC<{ total: number; finish: number; error: number; e
         
         const completionRatio = finish / total;
         const errorRatio = errtotal / total;
-        const avgdayRatio = Math.min(finish / avgday, 2); // 最多是平均值的2倍，避免过高
         
         // 基础效率计算：完成率 * (1 - 故障率权重) * 与平均水平的比较
-        let efficiency = completionRatio * (1 - errorRatio * 0.5) * avgdayRatio * 100;
+        let efficiency = completionRatio * (1 - errorRatio * 0.5)  * 100;
         
         // 确保效率在0-100之间
         return Math.round(Math.max(0, Math.min(100, efficiency)));
@@ -71,9 +70,9 @@ export const TopKpis: React.FC<{ total: number; finish: number; error: number; e
                 color="text-cyan-500" 
             />
             <KpiCard 
-                label="当前故障数" 
+                label="总故障数" 
                 value={`${errtotal}`} 
-                subValue="失败任务数"
+                subValue="故障次数"
                 icon={<AlertOctagon />} 
                 color="text-red-500" 
             />

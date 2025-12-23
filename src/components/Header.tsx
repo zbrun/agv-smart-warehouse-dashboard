@@ -23,7 +23,7 @@ export const Header: React.FC = () => {
         </div>
         <div>
           <h1 className="text-xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-white to-cyan-400 uppercase">
-            WCS 智能车间管理系统
+            WCS 智能仓储大屏
           </h1>
           <p className="text-[10px] text-slate-400 tracking-widest">AGV 中央监控大屏</p>
         </div>

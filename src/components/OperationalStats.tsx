@@ -72,7 +72,7 @@ export const OperationalStats: React.FC<OperationalStatsProps> = ({
         color="text-blue-400" 
       />
       <StatItem 
-        label="故障平均时长" 
+        label="故障累计时长" 
         value={secondsToMinutes(avgFaultDurationSeconds)} 
         unit="min" 
         icon={<AlertTriangle />} 
