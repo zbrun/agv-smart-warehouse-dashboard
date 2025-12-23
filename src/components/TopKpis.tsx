@@ -24,34 +24,56 @@ const KpiCard: React.FC<{
     </div>
 );
 
-export const TopKpis: React.FC = () => {
+export const TopKpis: React.FC<{ total: number; finish: number; error: number; errtotal?: number; avgday: number }> = ({ total, finish, error,errtotal ,avgday }) => {
+    // 计算完成率
+    const completionRate = total > 0 ? Math.round((finish / total) * 100) : 0;
+    
+    // 计算任务执行效率
+    // 公式：效率 = 完成率 * (1 - 故障率) * (当前完成任务数/平均任务数) * 100
+    // 约束在0-100之间，确保结果合理
+    const calculateEfficiency = () => {
+        if (total === 0) return 0;
+        
+        const completionRatio = finish / total;
+        const errorRatio = errtotal / total;
+        const avgdayRatio = Math.min(finish / avgday, 2); // 最多是平均值的2倍，避免过高
+        
+        // 基础效率计算：完成率 * (1 - 故障率权重) * 与平均水平的比较
+        let efficiency = completionRatio * (1 - errorRatio * 0.5) * avgdayRatio * 100;
+        
+        // 确保效率在0-100之间
+        return Math.round(Math.max(0, Math.min(100, efficiency)));
+    };
+    
+    const efficiency = calculateEfficiency();
+    
     return (
         <div className="grid grid-cols-4 gap-4 h-24 flex-none">
             <KpiCard 
                 label="AGV 任务总数" 
-                value="1,248" 
-                subValue="今日 +12"
+                value={total} 
+                subValue="调度任务数"
                 icon={<ClipboardList />} 
                 color="text-blue-500" 
             />
             <KpiCard 
                 label="任务完成数" 
-                value="982" 
-                subValue="完成率 78%"
+                value={finish} 
+                subValue={`完成率 ${completionRate}%`}
                 icon={<CircleCheckBig />} 
                 color="text-emerald-500" 
             />
             <KpiCard 
                 label="任务执行效率" 
-                value="94.2" 
+                value={`${efficiency}`} 
                 subValue="综合评分"
                 icon={<TrendingUp />} 
                 color="text-cyan-500" 
             />
             <KpiCard 
                 label="当前故障数" 
-                value="2" 
-                subValue="待处理"
+                value={`${errtotal}`} 
+                subValue="失败任务数"
                 icon={<AlertOctagon />} 
                 color="text-red-500" 
             />

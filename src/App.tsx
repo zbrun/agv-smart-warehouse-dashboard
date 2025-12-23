@@ -26,6 +26,7 @@ const App: React.FC = () => {
     run: number;
     charge: number;
     error: number;
+    errtotal: number;
     avgday: number;
   }>({
     total: 0,
@@ -38,6 +39,7 @@ const App: React.FC = () => {
     run: 0,
     charge: 0,
     error: 0,
+    errtotal: 0,
     avgday: 0
   });
 
@@ -64,7 +66,13 @@ const App: React.FC = () => {
       <main className="flex-1 p-4 flex flex-col gap-4 overflow-hidden">
         
         {/* 2. Top KPI Cards - Fixed Height */}
-        <TopKpis data = {apiData.total}/>
+        <TopKpis 
+          total={apiData.total} 
+          finish={apiData.finish} 
+          error={apiData.error} 
+          errtotal={apiData.errtotal}
+          avgday={apiData.avgday}
+        />
 
         {/* 3. Middle Section - Fills available space (approx 55%) */}
         <div className="flex-1 min-h-0 grid grid-cols-12 gap-4">

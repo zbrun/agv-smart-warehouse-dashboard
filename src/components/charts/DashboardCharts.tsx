@@ -113,9 +113,9 @@ export const InOutBoundChart: React.FC<{ data: ChartDataPoint[] }> = ({ data }) 
 // --- 2. Device Status Pie Chart ---
 const PIE_COLORS = [COLORS.primary, COLORS.warning, COLORS.danger];
 
-export const DeviceStatusChart: React.FC<{ data: ChartDataPoint[] }> = ({ data }) => {
+export const DeviceStatusChart: React.FC<{ data?: ChartDataPoint[] }> = ({ data = [] }) => {
     // Calculate total for center text
-    const total = 28
+    const total = data.reduce((sum, item) => sum + item.value, 0)
 
     return (
       <div className="flex w-full h-full">
@@ -132,7 +132,7 @@ export const DeviceStatusChart: React.FC<{ data: ChartDataPoint[] }> = ({ data }
               dataKey="value"
               stroke="none"
             >
-              {data && data.map((entry, index) => (
+              {data.length > 0 && data.map((entry, index) => (
                 <Cell key={`cell-${index}`} fill={PIE_COLORS[index % PIE_COLORS.length]} />
               ))}
             </Pie>
