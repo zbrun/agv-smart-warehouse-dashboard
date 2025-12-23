@@ -71,6 +71,8 @@ const App: React.FC = () => {
           error={apiData.error} 
           errtotal={apiData.errtotal}
           avgday={apiData.avgday}
+          connect={apiData.connect}
+          run={apiData.run}
         />
 
         {/* 3. Middle Section - Fills available space (approx 55%) */}

@@ -33,8 +33,8 @@ interface OperationalStatsProps {
 
 // Helper function to convert seconds to hours
 const secondsToHours = (seconds: number): string => {
-  const hours = Math.floor(seconds / 3600);
-  return hours.toLocaleString();
+  const hours = seconds / 3600;
+  return hours.toFixed(1);
 };
 
 // Helper function to convert seconds to minutes
@@ -45,8 +45,8 @@ const secondsToMinutes = (seconds: number): string => {
 
 // Helper function to convert seconds to days
 const secondsToDays = (seconds: number): string => {
-  const days = Math.floor(seconds / (3600 * 24));
-  return days.toLocaleString();
+  const days = seconds / (3600 * 24);
+  return days.toFixed(1);
 };
 
 export const OperationalStats: React.FC<OperationalStatsProps> = ({ 

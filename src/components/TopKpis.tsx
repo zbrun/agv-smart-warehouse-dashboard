@@ -24,12 +24,12 @@ const KpiCard: React.FC<{
     </div>
 );
 
-export const TopKpis: React.FC<{ total: number; finish: number; error: number; errtotal?: number; avgday: number }> = ({ total, finish,errtotal ,avgday }) => {
+export const TopKpis: React.FC<{ total: number; finish: number; error: number; errtotal?: number; avgday: number; connect: number; run: number }> = ({ total, finish,errtotal , connect, run }) => {
     // 计算完成率
     const completionRate = total > 0 ? Math.round((finish / total) * 100) : 0;
     
     // 计算任务执行效率
-    // 公式：效率 = 完成率 * (1 - 故障率) * (当前完成任务数/平均任务数) * 100
+    // 公式：效率 = 完成率 * (1 - 故障率权重) * 运行时长/在线时长比值 * 100
     // 约束在0-100之间，确保结果合理
     const calculateEfficiency = () => {
         if (total === 0) return 0;
@@ -37,8 +37,12 @@ export const TopKpis: React.FC<{ total: number; finish: number; error: number; e
         const completionRatio = finish / total;
         const errorRatio = errtotal / total;
         
-        // 基础效率计算：完成率 * (1 - 故障率权重) * 与平均水平的比较
-        let efficiency = completionRatio * (1 - errorRatio * 0.5)  * 100;
+        // 计算运行时长/在线时长比值（确保在0-1之间）
+        const operationalRatio = connect > 0 ? Math.min(1, run / connect) : 0;
+        
+        // 综合效率计算：各因子按权重对100分产生影响
+        // 完成率(60%) + 无故障率(30%) + 运行时长/在线时长比值(10%)
+        let efficiency = (completionRatio * 0.6 + (1 - errorRatio) * 0.3 + operationalRatio * 0.1) * 100;
         
         // 确保效率在0-100之间
         return Math.round(Math.max(0, Math.min(100, efficiency)));

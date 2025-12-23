@@ -30,6 +30,7 @@ interface ParsedCarReportData {
   run: number;
   charge: number;
   error: number;
+  errtotal: number;
   avgday: number;
   totalChargingHours: number;
   totalRunningHours: number;
