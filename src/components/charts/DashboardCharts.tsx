@@ -187,7 +187,7 @@ export const DeviceStatusChart: React.FC<{ data?: ChartDataPoint[] }> = ({ data 
 
 export const EfficiencyChart: React.FC<{ data: ChartDataPoint[] }> = ({ data }) => (
   <ResponsiveContainer width="100%" height="100%">
-    <LineChart data={data.map(d => ({ ...d, name:`${d.name}：00`}))} margin={{ top: 20, right: 20, left: -20, bottom: 0 }}>
+    <LineChart data={data.map(d => ({ ...d, name:`${d.name}:00`}))} margin={{ top: 20, right: 20, left: -20, bottom: 0 }}>
       <CartesianGrid strokeDasharray="3 3" stroke={COLORS.grid} opacity={0.3} vertical={false} />
       <XAxis dataKey="name" stroke={COLORS.text} tick={{ fontSize: 10 }} tickLine={false} axisLine={false} />
       <YAxis stroke={COLORS.text} tick={{ fontSize: 10 }} tickLine={false} axisLine={false} domain={[0, 'auto']} />

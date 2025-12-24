@@ -43,7 +43,6 @@ const App: React.FC = () => {
     avgday: 0
   });
 
-  // Fetch data when component mounts and print to console
   useEffect(() => {
     const loadData = async () => {
       try {
@@ -54,7 +53,16 @@ const App: React.FC = () => {
         console.error('获取数据失败:', error);
       }
     };
+    
+    // Initial load
     loadData();
+    
+    // Set up polling
+    const pollingInterval = parseInt(process.env.POLLING_INTERVAL_MS || '5000') || 5000;
+    const timer = setInterval(loadData, pollingInterval);
+    
+    // Clean up timer on unmount
+    return () => clearInterval(timer);
   }, []);
   return (
     <div className="h-screen w-screen bg-[#020617] text-slate-200 flex flex-col overflow-hidden selection:bg-cyan-500/30">
