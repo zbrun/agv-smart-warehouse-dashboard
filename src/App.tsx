@@ -4,7 +4,7 @@ import { TopKpis } from './components/TopKpis';
 import { Card } from './components/Card';
 import { OperationalStats } from './components/OperationalStats';
 import { 
-  InOutBoundChart, 
+  PosBoundChart, 
   DeviceStatusChart, 
   EfficiencyChart, 
   VehicleComparisonChart,
@@ -102,10 +102,10 @@ const App: React.FC = () => {
             </Card>
           </div>
 
-          {/* Center Column: Swapped to In/Out Stats (renamed) */}
+          {/* 库位海绵*/}
           <div className="col-span-6 flex flex-col">
              <Card title="库位海绵统计" className="h-full" headerAction={<button className="text-cyan-400 hover:text-white"><MoreHorizontal size={18} /></button>}>
-                <InOutBoundChart data={apiData.inOut} />
+                <PosBoundChart data={apiData.inOut} />
              </Card>
           </div>
 

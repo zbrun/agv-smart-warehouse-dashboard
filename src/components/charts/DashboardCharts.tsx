@@ -37,8 +37,8 @@ const CustomTooltip = ({ active, payload, label }: any) => {
   return null;
 };
 
-// --- 1. Inbound/Outbound Stacked Bar Chart ---
-export const InOutBoundChart: React.FC<{ data: ChartDataPoint[] }> = ({ data }) => (
+// --- 1. Position Bound Stacked Bar Chart ---
+export const PosBoundChart: React.FC<{ data: ChartDataPoint[] }> = ({ data }) => (
   <ResponsiveContainer width="100%" height="100%">
     <BarChart 
       data={data} 
