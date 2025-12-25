@@ -122,7 +122,7 @@ const App: React.FC = () => {
 
         {/* 4. Bottom Section - Swapped to Efficiency Trend, Task List removed */}
         <div className="flex-[0.5] min-h-0 flex flex-col">
-           <Card title="日内任务执行趋势" className="h-full" headerAction={<div className="flex gap-2 text-[10px]"><span className="flex items-center gap-1"><div className="w-1.5 h-1.5 bg-emerald-500 rounded-full"></div> 效率 %</span><span className="flex items-center gap-1"><div className="w-1.5 h-1.5 bg-red-500 rounded-full"></div> 故障率 %</span></div>}>
+           <Card title="日内任务执行趋势" className="h-full" headerAction={<div className="flex gap-2 text-[10px]"><span className="flex items-center gap-1"><div className="w-1.5 h-1.5 bg-emerald-500 rounded-full"></div> 执行数</span><span className="flex items-center gap-1"><div className="w-1.5 h-1.5 bg-red-500 rounded-full"></div>故障数</span></div>}>
               <EfficiencyChart data={apiData.daily} />
            </Card>
         </div>
