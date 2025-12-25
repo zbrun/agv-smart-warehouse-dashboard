@@ -18,7 +18,7 @@ const COLORS = {
   grid: '#334155', // Slate 700
   text: '#94a3b8' // Slate 400
 };
-
+const COLOR_LIST = Object.values(COLORS).slice(0, 7); // 取前7个主题色
 // --- Custom Tooltip ---
 const CustomTooltip = ({ active, payload, label }: any) => {
   if (active && payload && payload.length) {
@@ -38,88 +38,116 @@ const CustomTooltip = ({ active, payload, label }: any) => {
 };
 
 // --- 1. Position Bound Stacked Bar Chart ---
-export const PosBoundChart: React.FC<{ data: Record<string, PosFoam[]> }> = ({ data }) => (
-  <ResponsiveContainer width="100%" height="100%">
-    <BarChart 
-      margin={{ top: 10, right: 10, left: -10, bottom: 10 }} 
-    >
-      <CartesianGrid strokeDasharray="3 3" stroke={COLORS.grid} opacity={0.3} vertical={false} />
-      <XAxis 
-        dataKey="name" 
-        stroke={COLORS.text} 
-        tick={{ fontSize: 10 }} 
-        tickLine={false} 
-        axisLine={false} 
-        interval={0} // 显示所有刻度
-        angle={-45} // 旋转刻度标签
-        textAnchor="end" // 文本锚点
-        height={50} // 增加x轴高度以容纳旋转的标签
-      />
-      <YAxis 
-        stroke={COLORS.text} 
-        tick={{ fontSize: 10 }} 
-        tickLine={false} 
-        axisLine={false} 
-      />
-      <Tooltip 
-        content={<CustomTooltip />} 
-        cursor={{fill: 'rgba(255,255,255,0.05)'}} 
-      />
-      <Legend verticalAlign="top" height={36} iconType="rect" wrapperStyle={{ fontSize: '12px' }} />
-      <Bar 
-        dataKey="value" 
-        name="红色海绵" 
-        fill={COLORS.danger} 
-        radius={[2, 2, 0, 0]} 
-        maxBarSize={25} 
-        stackId="a" 
-        label={{ 
-          position: 'center', 
-          formatter: (value) => value, 
-          style: { fontSize: 10, fill: '#ffffff', fontWeight: 'bold' } 
-        }} 
-      />
-      <Bar 
-        dataKey="value2" 
-        name="蓝色海绵" 
-        fill={COLORS.primary} 
-        radius={[2, 2, 0, 0]} 
-        maxBarSize={25} 
-        stackId="a" 
-        label={{ 
-          position: 'center', 
-          formatter: (value) => value, 
-          style: { fontSize: 10, fill: '#ffffff', fontWeight: 'bold' } 
-        }} 
-      />
-      <Bar 
-        dataKey="value3" 
-        name="黄色海绵" 
-        fill={COLORS.warning} 
-        radius={[2, 2, 0, 0]} 
-        maxBarSize={25} 
-        stackId="a" 
-        label={{ 
-          position: 'center', 
-          formatter: (value) => value, 
-          style: { fontSize: 10, fill: '#ffffff', fontWeight: 'bold' } 
-        }} 
-      />
-    </BarChart>
-  </ResponsiveContainer>
-);
+export const PosBoundChart: React.FC<{ data: Record<string, PosFoam[]> }> = ({ data }) => {
+  const parsedData = typeof data === 'string' ? JSON.parse(data) : data;
+  // 构建长度为70的列表，若data[key]存在则放入，否则用空value占位
+  const chartData = Array.from({ length: 70 }, (_, i) => {
+    const key = String(i);
+    const foam = parsedData[key] || [];
+    return {
+      name: key,
+      value: foam,
+    };
+  });
+  //前1~32工位，每两个合并为一个，33~68工位，每三个为一个
+  let posIndex = 0;
+  const posArray: any[][] = [];
+  // 0 ~ 15：每 2 个一组
+  for (let i = 0; i < 16; i += 1) {
+    posArray[posIndex] = [];
+    posArray[posIndex].push(...chartData[i].value, ...chartData[i + 1].value);
+    posIndex++;
+  }
+  // 16 ~ 27：每 3 个一组
+  for (let i = 16; i < 28; i += 1) {
+    posArray[posIndex] = [];
+    posArray[posIndex].push(
+      ...chartData[i].value,
+      ...chartData[i + 1].value,
+      ...chartData[i + 2].value
+    );
+    posIndex++;
+  }
+  //posArray index为横轴，posArray对应的数组每个ftname的长度为纵轴
+
+  function buildStackedData(posArray) {
+    return posArray.map(function (group, index) {
+      var row = {
+        station: index // X 轴：工位 index
+      };
+
+      group.forEach(function (item) {
+        var name = item.ftname;
+        row[name] = (row[name] || 0) + 1;
+      });
+
+      return row;
+    });
+  }
+
+  const stackedData = buildStackedData(posArray).map(row => ({
+    ...row,
+    station: row.station + 1
+  }));
+  console.log("stackedData", stackedData);
+   const ftNames = Array.from(
+    new Set(
+      stackedData.flatMap(row => Object.keys(row).filter(k => k !== "station"))
+    )
+  );
+  return (
+    <ResponsiveContainer width="100%" height="100%">
+      <BarChart
+        data={stackedData}
+        margin={{ top: 10, right: 10, left: -10, bottom: 10 }}
+      >
+        <CartesianGrid strokeDasharray="3 3" stroke={COLORS.grid} opacity={0.3} vertical={false} />
+        <XAxis
+          dataKey="station"
+          stroke={COLORS.text}
+          tick={{ fontSize: 10 }}
+          tickLine={false}
+          axisLine={false}
+          interval={0} // 显示所有刻度
+          angle={-45} // 旋转刻度标签
+          textAnchor="end" // 文本锚点
+          height={50} // 增加x轴高度以容纳旋转的标签
+        />
+        <YAxis
+          stroke={COLORS.text}
+          tick={{ fontSize: 10 }}
+          tickLine={false}
+          axisLine={false}
+        />
+        <Tooltip
+          content={<CustomTooltip />}
+          cursor={{ fill: 'rgba(255,255,255,0.05)' }}
+        />
+        {ftNames.map((name, i) => (
+          <Bar
+            key={name}
+            dataKey={name}
+            stackId="a"
+            fill={COLOR_LIST[i % COLOR_LIST.length]}
+          />
+        ))}
+         
+      </BarChart>
+    </ResponsiveContainer>
+  )
+};
 
 // --- 2. Device Status Pie Chart ---
 const PIE_COLORS = [COLORS.primary, COLORS.warning, COLORS.danger];
 
 export const DeviceStatusChart: React.FC<{ data?: ChartDataPoint[] }> = ({ data = [] }) => {
-    // Calculate total for center text
-    const total = data.reduce((sum, item) => sum + item.value, 0)
+  // Calculate total for center text
+  const total = data.reduce((sum, item) => sum + item.value, 0)
 
-    return (
-      <div className="flex w-full h-full">
-          <div className ="flex-1 flex justify-center items-center">
-              <ResponsiveContainer width="100%" height="100%">
+  return (
+    <div className="flex w-full h-full">
+      <div className="flex-1 flex justify-center items-center">
+        <ResponsiveContainer width="100%" height="100%">
           <PieChart>
             <Pie
               data={data}
@@ -136,57 +164,57 @@ export const DeviceStatusChart: React.FC<{ data?: ChartDataPoint[] }> = ({ data 
               ))}
             </Pie>
             <Tooltip content={<CustomTooltip />} />
-                {/* 中心文字 */}
-                   <text
-                  x="50%"
-                  y="60%"
-                  textAnchor="middle"
-                  dominantBaseline="middle"
-                  fill="#94a3b8"
-                  fontSize={12}
-                >
-                  总仓位
-                </text>
-              <text
-                x="50%"
-                y="48%"
-                textAnchor="middle"
-                dominantBaseline="middle"
-                fill="#fff"
-                fontSize={18}
-                fontWeight="bold"
-              >
-                {total}
-              </text>
+            {/* 中心文字 */}
+            <text
+              x="50%"
+              y="60%"
+              textAnchor="middle"
+              dominantBaseline="middle"
+              fill="#94a3b8"
+              fontSize={12}
+            >
+              总仓位
+            </text>
+            <text
+              x="50%"
+              y="48%"
+              textAnchor="middle"
+              dominantBaseline="middle"
+              fill="#fff"
+              fontSize={18}
+              fontWeight="bold"
+            >
+              {total}
+            </text>
           </PieChart>
-              </ResponsiveContainer>
-          </div>
-          <div className="w-[120px] flex items-center">
-            <ul className="space-y-2 text-xs">
-              {data && data.map((item, i) => (
-                <li key={i} className="flex items-center text-slate-300">
-                  <span
-                    className="w-2 h-2 rounded-full mr-2"
-                    style={{ background: PIE_COLORS[i] }}
-                  />
-                  {item.name}
-                  <span className="ml-1 text-slate-500">
-                    ({item.value})
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
+        </ResponsiveContainer>
       </div>
-      
-    );
+      <div className="w-[120px] flex items-center">
+        <ul className="space-y-2 text-xs">
+          {data && data.map((item, i) => (
+            <li key={i} className="flex items-center text-slate-300">
+              <span
+                className="w-2 h-2 rounded-full mr-2"
+                style={{ background: PIE_COLORS[i] }}
+              />
+              {item.name}
+              <span className="ml-1 text-slate-500">
+                ({item.value})
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+  );
 };
 
 // --- 3. Efficiency Trend Chart ---
 
 export const EfficiencyChart: React.FC<{ data: ChartDataPoint[] }> = ({ data }) => (
   <ResponsiveContainer width="100%" height="100%">
-    <LineChart data={data.map(d => ({ ...d, name:`${d.name}:00`}))} margin={{ top: 20, right: 20, left: -20, bottom: 0 }}>
+    <LineChart data={data.map(d => ({ ...d, name: `${d.name}:00` }))} margin={{ top: 20, right: 20, left: -20, bottom: 0 }}>
       <CartesianGrid strokeDasharray="3 3" stroke={COLORS.grid} opacity={0.3} vertical={false} />
       <XAxis dataKey="name" stroke={COLORS.text} tick={{ fontSize: 10 }} tickLine={false} axisLine={false} />
       <YAxis stroke={COLORS.text} tick={{ fontSize: 10 }} tickLine={false} axisLine={false} domain={[0, 'auto']} />
@@ -205,7 +233,7 @@ export const VehicleComparisonChart: React.FC<{ data: ChartDataPoint[] }> = ({ d
       <CartesianGrid strokeDasharray="3 3" stroke={COLORS.grid} opacity={0.2} vertical={false} />
       <XAxis dataKey="name" stroke={COLORS.text} tick={{ fontSize: 10 }} axisLine={false} tickLine={false} />
       <YAxis stroke={COLORS.text} tick={{ fontSize: 10 }} axisLine={false} tickLine={false} />
-      <Tooltip content={<CustomTooltip />} cursor={{fill: 'rgba(255,255,255,0.05)'}} />
+      <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(255,255,255,0.05)' }} />
       <Legend verticalAlign="top" iconType="rect" wrapperStyle={{ fontSize: '11px' }} />
       <Bar dataKey="value" name="1号车" fill={COLORS.primary} radius={[4, 4, 0, 0]} maxBarSize={30} />
       <Bar dataKey="value1" name="2号车" fill={COLORS.secondary} radius={[4, 4, 0, 0]} maxBarSize={30} />
@@ -216,39 +244,39 @@ export const VehicleComparisonChart: React.FC<{ data: ChartDataPoint[] }> = ({ d
 // --- 5. Storage / Inventory Radial Chart ---
 export const InventoryRadialChart: React.FC<{ used: number, total: number }> = ({ used, total }) => {
   const percentage = Math.round((used / total) * 100);
-  
+
   return (
-      <div className="relative w-full h-full flex flex-col items-center justify-center">
-         <ResponsiveContainer width="100%" height="75%">
-            <RadialBarChart 
-                cx="50%" 
-                cy="50%" 
-                innerRadius="70%" 
-                outerRadius="100%" 
-                barSize={15} 
-                data={[{ name: 'Capacity', value: percentage, fill: COLORS.warning }]} 
-                startAngle={180} 
-                endAngle={0}
-            >
-            <PolarAngleAxis type="number" domain={[0, 100]} angleAxisId={0} tick={false} />
-            <RadialBar background={{ fill: COLORS.grid }} dataKey="value" cornerRadius={10} />
-            </RadialBarChart>
-         </ResponsiveContainer>
-         <div className="absolute top-[45%] left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center mt-2">
-            <div className="text-3xl font-bold text-white font-mono">{percentage}%</div>
-            <div className="text-[10px] text-slate-400">库位占用率</div>
-         </div>
-         <div className="flex justify-between w-full px-4 mt-[-15px] text-sm">
-             <div className="text-center">
-                 <div className="text-amber-400 font-bold font-mono">{used}</div>
-                 <div className="text-slate-500 text-[10px]">当前库存</div>
-             </div>
-              <div className="text-center">
-                 <div className="text-slate-300 font-bold font-mono">{total}</div>
-                 <div className="text-slate-500 text-[10px]">总库位</div>
-             </div>
-         </div>
+    <div className="relative w-full h-full flex flex-col items-center justify-center">
+      <ResponsiveContainer width="100%" height="75%">
+        <RadialBarChart
+          cx="50%"
+          cy="50%"
+          innerRadius="70%"
+          outerRadius="100%"
+          barSize={15}
+          data={[{ name: 'Capacity', value: percentage, fill: COLORS.warning }]}
+          startAngle={180}
+          endAngle={0}
+        >
+          <PolarAngleAxis type="number" domain={[0, 100]} angleAxisId={0} tick={false} />
+          <RadialBar background={{ fill: COLORS.grid }} dataKey="value" cornerRadius={10} />
+        </RadialBarChart>
+      </ResponsiveContainer>
+      <div className="absolute top-[45%] left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center mt-2">
+        <div className="text-3xl font-bold text-white font-mono">{percentage}%</div>
+        <div className="text-[10px] text-slate-400">库位占用率</div>
       </div>
+      <div className="flex justify-between w-full px-4 mt-[-15px] text-sm">
+        <div className="text-center">
+          <div className="text-amber-400 font-bold font-mono">{used}</div>
+          <div className="text-slate-500 text-[10px]">当前库存</div>
+        </div>
+        <div className="text-center">
+          <div className="text-slate-300 font-bold font-mono">{total}</div>
+          <div className="text-slate-500 text-[10px]">总库位</div>
+        </div>
+      </div>
+    </div>
   )
 };
 
@@ -257,31 +285,31 @@ export const CarTaskTrendChart: React.FC<{ data: ChartDataPoint[] }> = ({ data }
   <ResponsiveContainer width="100%" height="100%">
     <LineChart data={data} margin={{ top: 20, right: 20, left: -20, bottom: 0 }}>
       <CartesianGrid strokeDasharray="3 3" stroke={COLORS.grid} opacity={0.3} vertical={false} />
-      <XAxis 
-        dataKey="time" 
-        stroke={COLORS.text} 
-        tick={{ fontSize: 10 }} 
-        tickLine={false} 
-        axisLine={false} 
+      <XAxis
+        dataKey="time"
+        stroke={COLORS.text}
+        tick={{ fontSize: 10 }}
+        tickLine={false}
+        axisLine={false}
       />
-      <YAxis 
-        stroke={COLORS.text} 
-        tick={{ fontSize: 10 }} 
-        tickLine={false} 
-        axisLine={false} 
+      <YAxis
+        stroke={COLORS.text}
+        tick={{ fontSize: 10 }}
+        tickLine={false}
+        axisLine={false}
       />
-      <Tooltip 
-        content={<CustomTooltip />} 
-        cursor={{fill: 'rgba(255,255,255,0.05)'}} 
+      <Tooltip
+        content={<CustomTooltip />}
+        cursor={{ fill: 'rgba(255,255,255,0.05)' }}
       />
-      <Line 
-        type="monotone" 
-        dataKey="value" 
-        name="AGV完成任务数" 
-        stroke={COLORS.primary} 
-        strokeWidth={3} 
-        dot={{ r: 4, fill: COLORS.primary, strokeWidth: 2, stroke: '#0f172a' }} 
-        activeDot={{ r: 6, fill: '#ffffff', stroke: COLORS.primary, strokeWidth: 2 }} 
+      <Line
+        type="monotone"
+        dataKey="value"
+        name="AGV完成任务数"
+        stroke={COLORS.primary}
+        strokeWidth={3}
+        dot={{ r: 4, fill: COLORS.primary, strokeWidth: 2, stroke: '#0f172a' }}
+        activeDot={{ r: 6, fill: '#ffffff', stroke: COLORS.primary, strokeWidth: 2 }}
       />
     </LineChart>
   </ResponsiveContainer>

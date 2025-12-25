@@ -64,7 +64,6 @@ const App: React.FC = () => {
     return () => clearInterval(timer);
   }, []);
   const posData: Record<string, PosFoam[]> = apiData.inventory;
-  
   return (
     <div className="h-screen w-screen bg-[#020617] text-slate-200 flex flex-col overflow-hidden selection:bg-cyan-500/30">
       
@@ -106,7 +105,7 @@ const App: React.FC = () => {
           {/* 库位海绵*/}
           <div className="col-span-6 flex flex-col">
              <Card title="库位海绵统计" className="h-full" headerAction={<button className="text-cyan-400 hover:text-white"><MoreHorizontal size={18} /></button>}>
-                <PosBoundChart data={apiData.posData} />
+                <PosBoundChart data={posData} />
              </Card>
           </div>
 
