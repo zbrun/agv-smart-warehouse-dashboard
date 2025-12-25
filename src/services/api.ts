@@ -55,7 +55,8 @@ export const fetchCarReportData = async (): Promise<ParsedCarReportData> => {
     const parsedData: ParsedCarReportData = {
       ...data.data,
       weekly: JSON.parse(data.data.weekly),
-      daily: JSON.parse(data.data.daily)
+      daily: JSON.parse(data.data.daily),
+      errtotal: 0
     };
     
     return parsedData;
