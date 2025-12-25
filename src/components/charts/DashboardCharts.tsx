@@ -1,10 +1,10 @@
 import React from 'react';
 import {
-  LineChart, Line, AreaChart, Area, BarChart, Bar,
+  LineChart, Line, BarChart, Bar,
   XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer,
   PieChart, Pie, Cell, RadialBarChart, RadialBar, PolarAngleAxis
 } from 'recharts';
-import { ChartDataPoint } from '../../types';
+import { ChartDataPoint, PosFoam } from '../../types';
 
 // --- Theme Colors ---
 const COLORS = {
@@ -38,10 +38,9 @@ const CustomTooltip = ({ active, payload, label }: any) => {
 };
 
 // --- 1. Position Bound Stacked Bar Chart ---
-export const PosBoundChart: React.FC<{ data: ChartDataPoint[] }> = ({ data }) => (
+export const PosBoundChart: React.FC<{ data: Record<string, PosFoam[]> }> = ({ data }) => (
   <ResponsiveContainer width="100%" height="100%">
     <BarChart 
-      data={data} 
       margin={{ top: 10, right: 10, left: -10, bottom: 10 }} 
     >
       <CartesianGrid strokeDasharray="3 3" stroke={COLORS.grid} opacity={0.3} vertical={false} />

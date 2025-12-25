@@ -7,6 +7,10 @@ export interface ChartDataPoint {
   value2?: number;
   value3?: number;
 }
+export interface PosFoam {
+  ftname: string
+  color: string
+}
 
 export interface AGVStatus {
   id: string;

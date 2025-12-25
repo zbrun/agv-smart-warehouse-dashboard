@@ -12,7 +12,7 @@ import {
 } from './components/charts/DashboardCharts';
 import { fetchCarReportData } from './services/api';
 import { MoreHorizontal } from 'lucide-react';
-import { ChartDataPoint } from './types';
+import { ChartDataPoint, PosFoam } from './types';
 
 const App: React.FC = () => {
   const [apiData, setApiData] = useState<{
@@ -20,7 +20,6 @@ const App: React.FC = () => {
     finish: number;
     weekly: ChartDataPoint[];
     daily: ChartDataPoint[];
-    inOut: ChartDataPoint[];
     deviceStatus: ChartDataPoint[];
     connect: number;
     run: number;
@@ -33,7 +32,7 @@ const App: React.FC = () => {
     finish: 0,
     weekly: [],
     daily: [],
-    inOut: [],
+    inventory: {},
     deviceStatus: [],
     connect: 10000,
     run: 0,
@@ -56,7 +55,7 @@ const App: React.FC = () => {
     
     // Initial load
     loadData();
-    
+  
     // Set up polling
     const pollingInterval = parseInt(process.env.POLLING_INTERVAL_MS || '5000') || 5000;
     const timer = setInterval(loadData, pollingInterval);
@@ -64,6 +63,8 @@ const App: React.FC = () => {
     // Clean up timer on unmount
     return () => clearInterval(timer);
   }, []);
+  const posData: Record<string, PosFoam[]> = apiData.inventory;
+  
   return (
     <div className="h-screen w-screen bg-[#020617] text-slate-200 flex flex-col overflow-hidden selection:bg-cyan-500/30">
       
@@ -105,7 +106,7 @@ const App: React.FC = () => {
           {/* 库位海绵*/}
           <div className="col-span-6 flex flex-col">
              <Card title="库位海绵统计" className="h-full" headerAction={<button className="text-cyan-400 hover:text-white"><MoreHorizontal size={18} /></button>}>
-                <PosBoundChart data={apiData.inOut} />
+                <PosBoundChart data={apiData.posData} />
              </Card>
           </div>
 

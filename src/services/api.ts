@@ -39,7 +39,7 @@ interface ParsedCarReportData {
 }
 
 // API URL
-const API_URL = 'http://192.168.2.8:8081/v1/car/carreport';
+const API_URL = 'http://192.168.2.201:8081/v1/car/carreport';
 
 // Fetch car report data from API
 export const fetchCarReportData = async (): Promise<ParsedCarReportData> => {

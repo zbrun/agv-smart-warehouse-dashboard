@@ -10,7 +10,7 @@ export const Header: React.FC = () => {
   }, []);
 
   return (
-    <header className="relative h-16 flex-none flex items-center justify-between px-6 bg-slate-900 border-b border-slate-800 shadow-[0_4px_20px_rgba(0,0,0,0.5)] z-50">
+    <header className="relative h-22 flex-none flex items-center justify-between px-6 bg-slate-900 border-b border-slate-800 shadow-[0_4px_20px_rgba(0,0,0,0.5)] z-50">
       {/* Background decoration */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-0 left-1/4 w-1/2 h-1 bg-gradient-to-r from-transparent via-cyan-500 to-transparent opacity-50"></div>
