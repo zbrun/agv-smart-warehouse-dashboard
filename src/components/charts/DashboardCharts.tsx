@@ -151,7 +151,7 @@ export const DeviceStatusChart: React.FC<{ data: Record<string, PosFoam[]>}> = (
       value: foam,
     };
   });
-  console.log("chartData", chartData);
+
   //统计chartData每个位置value.length=0 为空仓， =1 为半仓，>1 为满仓
   const emptyCount = chartData.filter(item => item.value.length === 0).length;
   const halfCount = chartData.filter(item => item.value.length === 1).length;
@@ -261,9 +261,17 @@ export const VehicleComparisonChart: React.FC<{ data: ChartDataPoint[] }> = ({ d
 );
 
 // --- 5. Storage / Inventory Radial Chart ---
-export const InventoryRadialChart: React.FC<{ used: number, total: number }> = ({ used, total }) => {
-  const percentage = Math.round((used / total) * 100);
+export const InventoryRadialChart: React.FC<{ data: Record<string, PosFoam[]> }> = ({ data }) => {
+   const total =140;
+   let used = 0;
+   let percentage = 0;
 
+  const parsedData = typeof data === 'string' ? JSON.parse(data) : data;
+  Object.keys(parsedData).forEach(key => {
+    used += parsedData[key].length;
+  });
+  percentage = total > 0 ? Math.round((used / total) * 100) : 0;
+  console.log("parsedData", parsedData);
   return (
     <div className="relative w-full h-full flex flex-col items-center justify-center">
       <ResponsiveContainer width="100%" height="75%">

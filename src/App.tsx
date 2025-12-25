@@ -112,7 +112,7 @@ const App: React.FC = () => {
           {/* Right Column: Inventory & Comparisons */}
           <div className="col-span-3 flex flex-col gap-4">
              <Card title="库存容量状态" className="flex-[0.4]">
-                <InventoryRadialChart used={8450} total={12000} />
+                <InventoryRadialChart data={posData} />
              </Card>
              <Card title="车辆任务对比" className="flex-[0.6]">
                 <VehicleComparisonChart data={apiData.weekly} />
