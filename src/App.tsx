@@ -89,7 +89,7 @@ const App: React.FC = () => {
           {/* 比例图 */}
           <div className="col-span-3 flex flex-col gap-4">
             <Card title="库位实时状态" className="flex-[0.5]">
-               <DeviceStatusChart data={apiData.deviceStatus} />
+               <DeviceStatusChart data={posData} />
             </Card>
             {/* agv车运行状态 */}
             <Card title="运行状态统计" className="flex-[0.5]">

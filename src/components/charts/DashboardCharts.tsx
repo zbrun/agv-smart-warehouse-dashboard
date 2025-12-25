@@ -69,7 +69,6 @@ export const PosBoundChart: React.FC<{ data: Record<string, PosFoam[]> }> = ({ d
     posIndex++;
   }
   //posArray index为横轴，posArray对应的数组每个ftname的长度为纵轴
-
   function buildStackedData(posArray) {
     return posArray.map(function (group, index) {
       var row = {
@@ -89,7 +88,6 @@ export const PosBoundChart: React.FC<{ data: Record<string, PosFoam[]> }> = ({ d
     ...row,
     station: row.station + 1
   }));
-  console.log("stackedData", stackedData);
    const ftNames = Array.from(
     new Set(
       stackedData.flatMap(row => Object.keys(row).filter(k => k !== "station"))
@@ -140,9 +138,30 @@ export const PosBoundChart: React.FC<{ data: Record<string, PosFoam[]> }> = ({ d
 // --- 2. Device Status Pie Chart ---
 const PIE_COLORS = [COLORS.primary, COLORS.warning, COLORS.danger];
 
-export const DeviceStatusChart: React.FC<{ data?: ChartDataPoint[] }> = ({ data = [] }) => {
+export const DeviceStatusChart: React.FC<{ data: Record<string, PosFoam[]>}> = ({ data = [] }) => {
   // Calculate total for center text
-  const total = data.reduce((sum, item) => sum + item.value, 0)
+  const total = 70
+  const parsedData = typeof data === 'string' ? JSON.parse(data) : data;
+   // 构建长度为70的列表，若data[key]存在则放入，否则用空value占位
+  const chartData = Array.from({ length: 70 }, (_, i) => {
+    const key = String(i);
+    const foam = parsedData[key] || [];
+    return {
+      name: key,
+      value: foam,
+    };
+  });
+  console.log("chartData", chartData);
+  //统计chartData每个位置value.length=0 为空仓， =1 为半仓，>1 为满仓
+  const emptyCount = chartData.filter(item => item.value.length === 0).length;
+  const halfCount = chartData.filter(item => item.value.length === 1).length;
+  const fullCount = chartData.filter(item => item.value.length > 1).length;
+  // 构建最终数据
+  const finalData = [
+    { name: '空仓', value: emptyCount },
+    { name: '半仓', value: halfCount },
+    { name: '满仓', value: fullCount },
+  ];
 
   return (
     <div className="flex w-full h-full">
@@ -150,7 +169,7 @@ export const DeviceStatusChart: React.FC<{ data?: ChartDataPoint[] }> = ({ data 
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
             <Pie
-              data={data}
+              data={finalData}
               cx="50%"
               cy="50%"
               innerRadius={60}
@@ -159,7 +178,7 @@ export const DeviceStatusChart: React.FC<{ data?: ChartDataPoint[] }> = ({ data 
               dataKey="value"
               stroke="none"
             >
-              {data.length > 0 && data.map((entry, index) => (
+              {finalData&&finalData.length > 0 && finalData.map((entry, index) => (
                 <Cell key={`cell-${index}`} fill={PIE_COLORS[index % PIE_COLORS.length]} />
               ))}
             </Pie>
@@ -191,7 +210,7 @@ export const DeviceStatusChart: React.FC<{ data?: ChartDataPoint[] }> = ({ data 
       </div>
       <div className="w-[120px] flex items-center">
         <ul className="space-y-2 text-xs">
-          {data && data.map((item, i) => (
+          {finalData && finalData.map((item, i) => (
             <li key={i} className="flex items-center text-slate-300">
               <span
                 className="w-2 h-2 rounded-full mr-2"
