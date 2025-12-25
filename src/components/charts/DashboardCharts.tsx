@@ -55,16 +55,16 @@ export const PosBoundChart: React.FC<{ data: Record<string, PosFoam[]> }> = ({ d
   // 0 ~ 15：每 2 个一组
   for (let i = 0; i < 16; i += 1) {
     posArray[posIndex] = [];
-    posArray[posIndex].push(...chartData[i].value, ...chartData[i + 1].value);
+    posArray[posIndex].push(...chartData[i*2].value, ...chartData[i*2 + 1].value);
     posIndex++;
   }
   // 16 ~ 27：每 3 个一组
-  for (let i = 16; i < 28; i += 1) {
+  for (let i = 0; i < 12; i += 1) {
     posArray[posIndex] = [];
     posArray[posIndex].push(
-      ...chartData[i].value,
-      ...chartData[i + 1].value,
-      ...chartData[i + 2].value
+      ...chartData[16+i*3].value,
+      ...chartData[16+i*3 + 1].value,
+      ...chartData[16+i*3 + 2].value
     );
     posIndex++;
   }
@@ -270,8 +270,8 @@ export const InventoryRadialChart: React.FC<{ data: Record<string, PosFoam[]> }>
   Object.keys(parsedData).forEach(key => {
     used += parsedData[key].length;
   });
+  console.log("used", used);
   percentage = total > 0 ? Math.round((used / total) * 100) : 0;
-  console.log("parsedData", parsedData);
   return (
     <div className="relative w-full h-full flex flex-col items-center justify-center">
       <ResponsiveContainer width="100%" height="75%">
