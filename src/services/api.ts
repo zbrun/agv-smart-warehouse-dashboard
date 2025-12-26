@@ -38,13 +38,11 @@ interface ParsedCarReportData {
   totalOnlineDays: number;
 }
 
-// API URL from .env
-const API_URL = (import.meta as any).env?.VITE_API_URL || 'http://192.168.2.201:8081/v1/car/carreport';
-
 // Fetch car report data from API
 export const fetchCarReportData = async (): Promise<ParsedCarReportData> => {
   try {
-    const response = await fetch(API_URL);
+    
+    const response = await fetch("/v1/car/carreport");
     if (!response.ok) {
       throw new Error(`API request failed with status: ${response.status}`);
     }
