@@ -38,7 +38,6 @@ export const FoamVolumeChart: React.FC<FoamVolumeChartProps> = ({ data }) => {
     <div className="w-full h-full">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
           <XAxis 
             dataKey="foamType" 
             stroke="#94a3b8"

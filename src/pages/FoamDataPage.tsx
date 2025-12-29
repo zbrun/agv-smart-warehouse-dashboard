@@ -5,10 +5,12 @@ import {
   FoamCountChart, 
   FoamConsumptionChart,
   StorageStatusChart,
-  InventoryCapacityChart
+  InventoryCapacityChart,
+  DeviceStatusChart
 } from '../components/charts/DashboardCharts';
 import { fetchCarReportData } from '../services/api';
 import { ChartDataPoint, PosFoam } from '../types';
+import CapacityProgress from '../components/charts/CapacityProgress';
 
 // Mock data for foam-related information
 const generateMockFoamData = () => {
@@ -227,14 +229,14 @@ export const FoamDataPage: React.FC = () => {
           <FoamConsumptionChart data={consumptionData} />
         </Card>
         <Card title="库位状态分布" className="h-full">
-          <StorageStatusChart data={storageStatusData} />
+          <DeviceStatusChart  />
         </Card>
       </div>
 
       {/* 3. Bottom Row - Inventory Capacity */}
       <div className="flex-[0.2] min-h-0">
         <Card title="库存容量状态" className="h-full">
-          <InventoryCapacityChart data={capacityData} />
+          <CapacityProgress />
         </Card>
       </div>
     </>

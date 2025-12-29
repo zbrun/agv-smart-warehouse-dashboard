@@ -158,9 +158,9 @@ export const DeviceStatusChart: React.FC<{ data: Record<string, PosFoam[]>}> = (
   const fullCount = chartData.filter(item => item.value.length > 1).length;
   // 构建最终数据
   const finalData = [
-    { name: '空仓', value: emptyCount },
-    { name: '半仓', value: halfCount },
-    { name: '满仓', value: fullCount },
+    { name: '空仓', value: 10 },
+    { name: '半仓', value: 40 },
+    { name: '满仓', value: 20 },
   ];
 
   return (
