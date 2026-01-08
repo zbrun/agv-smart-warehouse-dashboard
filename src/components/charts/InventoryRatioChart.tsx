@@ -1,18 +1,6 @@
 import React from 'react';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, LabelList } from 'recharts';
 
-const COLORS = {
-  primary: '#06b6d4', // Cyan 500
-  secondary: '#3b82f6', // Blue 500
-  accent: '#8b5cf6', // Violet 500
-  success: '#10b981', // Emerald 500
-  warning: '#f59e0b', // Amber 500
-  danger: '#ef4444', // Red 500
-  dark: '#1e293b', // Slate 800
-  grid: '#334155', // Slate 700
-  text: '#94a3b8' // Slate 400
-};
-
 export const InventoryRatioChart: React.FC<{ data: any[] }> = ({ data }) => {
   // 计算总体积和总个数
   const totalVolume = data.reduce((sum, item) => sum + item.totalCubes, 0);
