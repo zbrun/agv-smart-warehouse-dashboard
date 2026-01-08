@@ -6,6 +6,7 @@ import {
   InventoryCapacityChart,
   InventoryFoamChart
 } from '../components/charts/DashboardCharts';
+import { InventoryRatioChart } from '../components/charts/InventoryRatioChart';
 import { fetchCarReportData } from '../services/api';
 
 // Mock data for foam-related information
@@ -342,12 +343,10 @@ export const FoamDataPage: React.FC = () => {
             <InventoryCapacityChart data={capacityData} />
           </Card>
         </div>
-        {/* 右侧卡片3（内容待定） */}
+        {/* 右侧卡片3：绵种库存比例图 */}
         <div className="flex-[1] min-h-0">
-          <Card title="系统信息" className="h-full" showRoundedCorners={false}>
-            <div className="flex items-center justify-center h-full">
-              <p className="text-slate-400">内容待定</p>
-            </div>
+          <Card title="绵种库存比例" className="h-full" showRoundedCorners={false}>
+            <InventoryRatioChart data={inventoryFoamData} />
           </Card>
         </div>
       </div>
