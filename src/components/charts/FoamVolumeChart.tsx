@@ -1,5 +1,5 @@
 import React from 'react';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LabelList } from 'recharts';
+import { BarChart, Bar, XAxis, Tooltip, ResponsiveContainer, LabelList, Cell } from 'recharts';
 
 interface FoamVolumeData {
   foamType: string;
@@ -8,9 +8,13 @@ interface FoamVolumeData {
 
 interface FoamVolumeChartProps {
   data: FoamVolumeData[];
+  type: 'day' | 'month';
 }
 
-export const FoamVolumeChart: React.FC<FoamVolumeChartProps> = ({ data }) => {
+export const FoamVolumeChart: React.FC<FoamVolumeChartProps> = ({ data, type }) => {
+  // 根据type属性定义颜色
+  const barColor = type === 'day' ? '#06b6d4' : '#10b981';
+
   const CustomTooltip = ({ active, payload, label }: any) => {
     if (active && payload && payload.length) {
       const data = payload[0].payload;
@@ -44,7 +48,7 @@ export const FoamVolumeChart: React.FC<FoamVolumeChartProps> = ({ data }) => {
           <Bar 
             dataKey="totalVolume" 
             name="总立方"
-            fill="#06b6d4" 
+            fill={barColor} 
             radius={[4, 4, 0, 0]}
             maxBarSize={40}
           >

@@ -2,8 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { Card } from '../components/Card';
 import { 
   FoamVolumeChart, 
-  FoamCountChart, 
-  FoamConsumptionChart,
   StorageStatusChart,
   InventoryCapacityChart
 } from '../components/charts/DashboardCharts';
@@ -102,7 +100,7 @@ const generateCapacityData = () => {
 
 export const FoamDataPage: React.FC = () => {
   const [apiData, setApiData] = useState<{
-    inventory: Record<string, PosFoam[]>;
+    inventory: Record<string, any[]>;
   }>({
     inventory: {}
   });
@@ -195,19 +193,19 @@ export const FoamDataPage: React.FC = () => {
         <div className="flex-[1] min-h-0">
           <Card title="绵种当日用量" className="h-full">
             {/* 绵种当日用量 */}
-            <FoamVolumeChart data={foamVolumeData}/>
+            <FoamVolumeChart data={foamVolumeData} type="day"/>
           </Card>
         </div>
         {/* 左侧卡片2 */}
         <div className="flex-[1] min-h-0">
           <Card title="绵种月度累计用量" className="h-full">
-            <FoamCountChart data={foamCountData} />
+            <FoamVolumeChart data={foamCountData} type="month" />
           </Card>
         </div>
         {/* 左侧卡片3 */}
         <div className="flex-[1] min-h-0">
-          <Card title="海绵消耗趋势" className="h-full">
-            <FoamConsumptionChart data={consumptionData} />
+          <Card title="绵种库存" className="h-full">
+           
           </Card>
         </div>
       </div>
