@@ -5,33 +5,40 @@ import {
   FoamCountChart, 
   FoamConsumptionChart,
   StorageStatusChart,
-  InventoryCapacityChart,
-  DeviceStatusChart
+  InventoryCapacityChart
 } from '../components/charts/DashboardCharts';
 import { fetchCarReportData } from '../services/api';
-import { ChartDataPoint, PosFoam } from '../types';
-import CapacityProgress from '../components/charts/CapacityProgress';
 
 // Mock data for foam-related information
 const generateMockFoamData = () => {
   const foamTypes = [
-    { name: '高密度A类', code: 'A1', baseVolume: 450, baseCount: 850 },
-    { name: '中密度B类', code: 'B1', baseVolume: 380, baseCount: 720 },
-    { name: '低密度C类', code: 'C1', baseVolume: 320, baseCount: 620 },
-    { name: '特殊用途D类', code: 'D1', baseVolume: 280, baseCount: 480 }
+    { name: 'C3235/32普通',  baseVolume: 450, baseCount: 850 },
+    { name: 'CC3525/美阻35', baseVolume: 380, baseCount: 720 },
+    { name: 'C3525/35普通',  baseVolume: 320, baseCount: 620 },
+    { name: 'H2506/A6普通',  baseVolume: 280, baseCount: 480 },
+    { name: 'BC2825/20英阻',  baseVolume: 240, baseCount: 400 },
+    { name: '2820',  baseVolume: 280, baseCount: 480 },
+    { name: 'C3730/37普通',  baseVolume: 450, baseCount: 850 },
+    { name: 'C2617/A7普通',  baseVolume: 400, baseCount: 800 },
+    { name: 'BC3630/32英阻',  baseVolume: 360, baseCount: 720 },
+    { name: 'BC3922A蓝/英阻35',  baseVolume: 390, baseCount: 780 },
+    { name: '2217白',  baseVolume: 220, baseCount: 440 },
+    { name: 'CH3218/A5美阻',  baseVolume: 320, baseCount: 620 },
+    { name: 'C4045/38普通',  baseVolume: 400, baseCount: 800 },
+    { name: 'C1620A绿/16普通',  baseVolume: 160, baseCount: 320 },
+    { name: 'BL48白/英阻记忆绵',  baseVolume: 480, baseCount: 960 },
+    { name: 'BH3818A蓝/英阻A5',  baseVolume: 380, baseCount: 720 },
+    { name: 'H3218/A5普通',  baseVolume: 320, baseCount: 620 },
+    { name: '3048',  baseVolume: 300, baseCount: 600 },
+    { name: 'CC3430/32美阻',  baseVolume: 340, baseCount: 700 },
+    { name: '2835',  baseVolume: 280, baseCount: 480 },
   ];
   
   return foamTypes.map(foam => {
-    const volumeVariation = (Math.random() - 0.5) * 100;
-    const countVariation = (Math.random() - 0.5) * 200;
-    
     return {
       foamType: foam.name,
-      totalVolume: Math.round(foam.baseVolume + volumeVariation),
-      halfVolume: Math.round(foam.baseVolume * 0.4 + (Math.random() - 0.5) * 60),
-      totalCount: Math.round(foam.baseCount + countVariation),
-      halfCount: Math.round(foam.baseCount * 0.35 + (Math.random() - 0.5) * 80),
-      code: foam.code
+      totalVolume: foam.baseVolume,
+      totalCount:foam.baseCount,
     };
   });
 };
@@ -125,19 +132,9 @@ export const FoamDataPage: React.FC = () => {
         const storageStatus = generateStorageStatusData();
         const capacity = generateCapacityData();
         
-        // 为图表组件格式化数据，确保包含必需的ratio字段
-        const formattedVolumeData = volumeData.map(item => ({
-          ...item,
-          ratio: item.halfVolume / item.totalVolume
-        }));
-        
-        const formattedCountData = countData.map(item => ({
-          ...item,
-          ratio: item.halfCount / item.totalCount
-        }));
-        
-        setFoamVolumeData(formattedVolumeData);
-        setFoamCountData(formattedCountData);
+      
+        setFoamVolumeData(volumeData);
+        setFoamCountData(countData);
         setConsumptionData(consumption);
         setStorageStatusData(storageStatus);
         setCapacityData(capacity);
@@ -160,19 +157,9 @@ export const FoamDataPage: React.FC = () => {
         const storageStatus = generateStorageStatusData();
         const capacity = generateCapacityData();
         
-        // 为图表组件格式化数据，确保包含必需的ratio字段
-        const formattedVolumeData = volumeData.map(item => ({
-          ...item,
-          ratio: item.halfVolume / item.totalVolume
-        }));
         
-        const formattedCountData = countData.map(item => ({
-          ...item,
-          ratio: item.halfCount / item.totalCount
-        }));
-        
-        setFoamVolumeData(formattedVolumeData);
-        setFoamCountData(formattedCountData);
+        setFoamVolumeData(volumeData);
+        setFoamCountData(countData);
         setConsumptionData(consumption);
         setStorageStatusData(storageStatus);
         setCapacityData(capacity);
@@ -190,19 +177,8 @@ export const FoamDataPage: React.FC = () => {
       const storageStatus = generateStorageStatusData();
       const capacity = generateCapacityData();
       
-      // 为图表组件格式化数据，确保包含必需的ratio字段
-      const formattedVolumeData = volumeData.map(item => ({
-        ...item,
-        ratio: item.halfVolume / item.totalVolume
-      }));
-      
-      const formattedCountData = countData.map(item => ({
-        ...item,
-        ratio: item.halfCount / item.totalCount
-      }));
-      
-      setFoamVolumeData(formattedVolumeData);
-      setFoamCountData(formattedCountData);
+      setFoamVolumeData(volumeData);
+      setFoamCountData(countData);
       setConsumptionData(consumption);
       setStorageStatusData(storageStatus);
       setCapacityData(capacity);
@@ -212,33 +188,53 @@ export const FoamDataPage: React.FC = () => {
   }, []);
 
   return (
-    <>
-      {/* 1. Top Row - Foam Volume and Count Charts */}
-      <div className="flex-[0.4] min-h-0 grid grid-cols-2 gap-4">
-        <Card title="海绵类型立方统计" className="h-full">
-          <FoamVolumeChart data={foamVolumeData} />
-        </Card>
-        <Card title="海绵类型个数统计" className="h-full">
-          <FoamCountChart data={foamCountData} />
-        </Card>
+    <div className="flex h-full w-full gap-2">
+      {/* 左侧70% */}
+      <div className="w-[70%] min-h-0 flex flex-col gap-2">
+        {/* 左侧卡片1 */}
+        <div className="flex-[1] min-h-0">
+          <Card title="绵种当日用量" className="h-full">
+            {/* 绵种当日用量 */}
+            <FoamVolumeChart data={foamVolumeData}/>
+          </Card>
+        </div>
+        {/* 左侧卡片2 */}
+        <div className="flex-[1] min-h-0">
+          <Card title="绵种月度累计用量" className="h-full">
+            <FoamCountChart data={foamCountData} />
+          </Card>
+        </div>
+        {/* 左侧卡片3 */}
+        <div className="flex-[1] min-h-0">
+          <Card title="海绵消耗趋势" className="h-full">
+            <FoamConsumptionChart data={consumptionData} />
+          </Card>
+        </div>
       </div>
-
-      {/* 2. Middle Row - Consumption and Storage Status */}
-      <div className="flex-[0.4] min-h-0 grid grid-cols-2 gap-4">
-        <Card title="海绵消耗趋势" className="h-full">
-          <FoamConsumptionChart data={consumptionData} />
-        </Card>
-        <Card title="库位状态分布" className="h-full">
-          <DeviceStatusChart  />
-        </Card>
+      
+      {/* 右侧30% */}
+      <div className="w-[30%] min-h-0 flex flex-col gap-2">
+        {/* 右侧卡片1 */}
+        <div className="flex-[1] min-h-0">
+          <Card title="库位状态分布" className="h-full" showRoundedCorners={false}>
+            <StorageStatusChart data={storageStatusData} />
+          </Card>
+        </div>
+        {/* 右侧卡片2 */}
+        <div className="flex-[1] min-h-0">
+          <Card title="库存容量状态" className="h-full" showRoundedCorners={false}>
+            <InventoryCapacityChart data={capacityData} />
+          </Card>
+        </div>
+        {/* 右侧卡片3（内容待定） */}
+        <div className="flex-[1] min-h-0">
+          <Card title="系统信息" className="h-full" showRoundedCorners={false}>
+            <div className="flex items-center justify-center h-full">
+              <p className="text-slate-400">内容待定</p>
+            </div>
+          </Card>
+        </div>
       </div>
-
-      {/* 3. Bottom Row - Inventory Capacity */}
-      <div className="flex-[0.2] min-h-0">
-        <Card title="库存容量状态" className="h-full">
-          <CapacityProgress />
-        </Card>
-      </div>
-    </>
+    </div>
   );
 };
