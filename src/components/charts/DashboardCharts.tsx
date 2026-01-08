@@ -313,22 +313,6 @@ export const InventoryFoamChart: React.FC<{ data: any[] }> = ({ data }) => {
               fontWeight="bold"
             />
           </Bar>
-          {/* 显示总立方数 */}
-          <Bar 
-            dataKey="totalCubes" 
-            name="总立方" 
-            fill="transparent" 
-            stackId="inventory"
-          >
-            <LabelList 
-              dataKey="totalCubes" 
-              offset={-10}
-              formatter={(value: number) => `${value}`} 
-              fill="#93a2b7" 
-              fontSize={11} 
-              fontWeight="bold"
-            />
-          </Bar>
         </BarChart>
       </ResponsiveContainer>
     </div>

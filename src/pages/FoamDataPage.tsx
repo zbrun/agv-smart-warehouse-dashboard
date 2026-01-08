@@ -118,11 +118,20 @@ const generateInventoryFoamData = () => {
     const fullCubes = Math.round(totalCubes * (Math.random() * 0.3 + 0.5));
     const halfCubes = totalCubes - fullCubes;
     
+    // 随机生成个数数据
+    const totalCount = Math.round(Math.random() * 50 + 20);
+    // 计算整泡和半泡的个数（假设整泡占70%，半泡占30%）
+    const fullCount = Math.round(totalCount * (Math.random() * 0.2 + 0.6));
+    const halfCount = totalCount - fullCount;
+    
     return {
       foamType,
       totalCubes,
       fullCubes,
-      halfCubes
+      halfCubes,
+      totalCount,
+      fullCount,
+      halfCount
     };
   });
 };
@@ -227,20 +236,93 @@ export const FoamDataPage: React.FC = () => {
       <div className="w-[70%] min-h-0 flex flex-col gap-2">
         {/* 左侧卡片1 */}
         <div className="flex-[1] min-h-0">
-          <Card title="绵种当日用量" className="h-full">
+          <Card 
+            title="绵种当日用量" 
+            className="h-full"
+            headerAction={
+              <div className="flex items-end gap-1 text-xs">
+                <div className="px-2 py-1 rounded">
+                  <span className="text-slate-400">总体积:</span>
+                  <span className="text-white font-bold ml-1">{foamVolumeData.reduce((sum, item) => sum + item.totalVolume, 0)} m³</span>
+                </div>
+                <div className="px-2 py-1 rounded">
+                  <span className="text-slate-400">整泡体积:</span>
+                  <span className="text-white font-bold ml-1">{foamVolumeData.reduce((sum, item) => sum + item.fullVolume, 0)} m³</span>
+                </div>
+                <div className="px-2 py-1 rounded">
+                  <span className="text-slate-400">半泡体积:</span>
+                  <span className="text-white font-bold ml-1">{foamVolumeData.reduce((sum, item) => sum + item.halfVolume, 0)} m³</span>
+                </div>
+              </div>
+            }
+          >
             {/* 绵种当日用量 */}
             <FoamVolumeChart data={foamVolumeData} type="day"/>
           </Card>
         </div>
         {/* 左侧卡片2 */}
         <div className="flex-[1] min-h-0">
-          <Card title="绵种月度累计用量" className="h-full">
+          <Card 
+            title="绵种月度累计用量" 
+            className="h-full"
+            headerAction={
+              <div className="flex  items-end gap-1 text-xs">
+                <div className="px-2 py-1 rounded">
+                  <span className="text-slate-400">总体积:</span>
+                  <span className="text-white font-bold ml-1">{foamCountData.reduce((sum, item) => sum + item.totalVolume, 0)} m³</span>
+                </div>
+                <div className="px-2 py-1 rounded">
+                  <span className="text-slate-400">整泡体积:</span>
+                  <span className="text-white font-bold ml-1">{foamCountData.reduce((sum, item) => sum + item.fullVolume, 0)} m³</span>
+                </div>
+                <div className="px-2 py-1 rounded">
+                  <span className="text-slate-400">半泡体积:</span>
+                  <span className="text-white font-bold ml-1">{foamCountData.reduce((sum, item) => sum + item.halfVolume, 0)} m³</span>
+                </div>
+              </div>
+            }
+          >
             <FoamVolumeChart data={foamCountData} type="month" />
           </Card>
         </div>
         {/* 左侧卡片3 */}
         <div className="flex-[1] min-h-0">
-          <Card title="绵种库存" className="h-full">
+          <Card 
+            title="绵种库存" 
+            className="h-full"
+            headerAction={
+              <div className="flex flex-col text-xs">
+                <div className="flex gap-3">
+                  <div className="px-2 py-1 rounded">
+                    <span className="text-slate-400">总体积:</span>
+                    <span className="text-white font-bold ml-1">{inventoryFoamData.reduce((sum, item) => sum + item.totalCubes, 0)} m³</span>
+                  </div>
+                  <div className="px-2 py-1 rounded">
+                    <span className="text-slate-400">整泡体积:</span>
+                    <span className="text-white font-bold ml-1">{inventoryFoamData.reduce((sum, item) => sum + item.fullCubes, 0)} m³</span>
+                  </div>
+                  <div className="px-2 py-1 rounded">
+                    <span className="text-slate-400">半泡体积:</span>
+                    <span className="text-white font-bold ml-1">{inventoryFoamData.reduce((sum, item) => sum + item.halfCubes, 0)} m³</span>
+                  </div>
+                </div>
+                <div className="flex gap-3">
+                  <div className="px-2 py-1 rounded">
+                    <span className="text-slate-400">总个数:</span>
+                    <span className="text-white font-bold ml-1">{inventoryFoamData.reduce((sum, item) => sum + item.totalCount, 0)} 个</span>
+                  </div>
+                  <div className="px-2 py-1 rounded">
+                    <span className="text-slate-400">整泡个数:</span>
+                    <span className="text-white font-bold ml-1">{inventoryFoamData.reduce((sum, item) => sum + item.fullCount, 0)} 个</span>
+                  </div>
+                  <div className="px-2 py-1 rounded">
+                    <span className="text-slate-400">半泡个数:</span>
+                    <span className="text-white font-bold ml-1">{inventoryFoamData.reduce((sum, item) => sum + item.halfCount, 0)} 个</span>
+                  </div>
+                </div>
+              </div>
+            }
+          >
             <InventoryFoamChart data={inventoryFoamData} />
           </Card>
         </div>
