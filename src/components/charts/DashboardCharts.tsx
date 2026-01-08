@@ -1,7 +1,7 @@
 import React from 'react';
 import {
   LineChart, Line, BarChart, Bar,
-  XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer,
+  XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, LabelList,
   PieChart, Pie, Cell, RadialBarChart, RadialBar, PolarAngleAxis
 } from 'recharts';
 import { ChartDataPoint, PosFoam } from '../../types';
@@ -244,6 +244,96 @@ export const EfficiencyChart: React.FC<{ data: ChartDataPoint[] }> = ({ data }) 
     </LineChart>
   </ResponsiveContainer>
 );
+
+// --- 7. 库存绵种 (柱状图) ---
+export const InventoryFoamChart: React.FC<{ data: any[] }> = ({ data }) => {
+  const CustomTooltip = ({ active, payload, label }: any) => {
+    if (active && payload && payload.length) {
+      const data = payload[0].payload;
+      return (
+        <div className="bg-slate-800 border border-slate-600 rounded-lg p-3 shadow-lg">
+          <p className="text-cyan-400 font-medium">{`${label}`}</p>
+          <p className="text-white">{`整泡立方: ${data.fullCubes} m³`}</p>
+          <p className="text-white">{`半泡立方: ${data.halfCubes} m³`}</p>
+          <p className="text-white font-bold">{`总立方: ${data.totalCubes} m³`}</p>
+        </div>
+      );
+    }
+    return null;
+  };
+
+  return (
+    <div className="w-full h-full">
+      <ResponsiveContainer width="100%" height="100%">
+        <BarChart data={data} margin={{ top: 10, right: 10, left: 10, bottom: 45 }}>
+          <CartesianGrid strokeDasharray="3 3" stroke={COLORS.grid} opacity={0.3} vertical={false} />
+          <XAxis 
+            dataKey="foamType" 
+            stroke={COLORS.text}
+            fontSize={10}
+            tickLine={false}
+            axisLine={false}
+            tick={{ fill: COLORS.text, angle: -45, textAnchor: 'end' }}
+            interval={0}
+          />
+         
+          <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(255, 255, 255, 0.05)' }} />
+          <Legend verticalAlign="top" iconType="rect" wrapperStyle={{ fontSize: '11px' }} />
+          <Bar 
+            dataKey="fullCubes" 
+            name="整泡立方" 
+            fill={COLORS.success} 
+            radius={[4, 4, 0, 0]} 
+            maxBarSize={40}
+            stackId="inventory"
+          >
+            <LabelList 
+              dataKey="fullCubes" 
+              position="center" 
+              formatter={(value: number) => `${value}`} 
+              fill="white" 
+              fontSize={11} 
+              fontWeight="bold"
+            />
+          </Bar>
+          <Bar 
+            dataKey="halfCubes" 
+            name="半泡立方" 
+            fill={COLORS.warning} 
+            radius={[4, 4, 0, 0]} 
+            maxBarSize={40}
+            stackId="inventory"
+          >
+            <LabelList 
+              dataKey="halfCubes" 
+              position="center" 
+              formatter={(value: number) => `${value}`} 
+              fill="white" 
+              fontSize={11} 
+              fontWeight="bold"
+            />
+          </Bar>
+          {/* 显示总立方数 */}
+          <Bar 
+            dataKey="totalCubes" 
+            name="总立方" 
+            fill="transparent" 
+            stackId="inventory"
+          >
+            <LabelList 
+              dataKey="totalCubes" 
+              offset={-10}
+              formatter={(value: number) => `${value}`} 
+              fill="#93a2b7" 
+              fontSize={11} 
+              fontWeight="bold"
+            />
+          </Bar>
+        </BarChart>
+      </ResponsiveContainer>
+    </div>
+  );
+};
 
 // Export new foam-related chart components
 export { FoamVolumeChart } from './FoamVolumeChart';

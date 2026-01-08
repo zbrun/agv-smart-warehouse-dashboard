@@ -3,7 +3,8 @@ import { Card } from '../components/Card';
 import { 
   FoamVolumeChart, 
   StorageStatusChart,
-  InventoryCapacityChart
+  InventoryCapacityChart,
+  InventoryFoamChart
 } from '../components/charts/DashboardCharts';
 import { fetchCarReportData } from '../services/api';
 
@@ -98,6 +99,34 @@ const generateCapacityData = () => {
   });
 };
 
+// 生成库存绵种数据
+const generateInventoryFoamData = () => {
+  const foamTypes = [
+    'C3235/32普通',
+    'CC3525/美阻35',
+    'C3525/35普通',
+    'H2506/A6普通',
+    'BC2825/20英阻',
+    '2820',
+    'C3730/37普通'
+  ];
+  
+  return foamTypes.map(foamType => {
+    // 随机生成库存数据
+    const totalCubes = Math.round(Math.random() * 200 + 100);
+    // 计算整泡和半泡的立方数（假设整泡占60%，半泡占40%）
+    const fullCubes = Math.round(totalCubes * (Math.random() * 0.3 + 0.5));
+    const halfCubes = totalCubes - fullCubes;
+    
+    return {
+      foamType,
+      totalCubes,
+      fullCubes,
+      halfCubes
+    };
+  });
+};
+
 export const FoamDataPage: React.FC = () => {
   const [apiData, setApiData] = useState<{
     inventory: Record<string, any[]>;
@@ -114,6 +143,7 @@ export const FoamDataPage: React.FC = () => {
     empty: 0
   });
   const [capacityData, setCapacityData] = useState<any[]>([]);
+  const [inventoryFoamData, setInventoryFoamData] = useState<any[]>([]);
 
   useEffect(() => {
     const loadData = async () => {
@@ -129,6 +159,7 @@ export const FoamDataPage: React.FC = () => {
         const consumption = generateConsumptionData();
         const storageStatus = generateStorageStatusData();
         const capacity = generateCapacityData();
+        const inventoryData = generateInventoryFoamData();
         
       
         setFoamVolumeData(volumeData);
@@ -136,6 +167,7 @@ export const FoamDataPage: React.FC = () => {
         setConsumptionData(consumption);
         setStorageStatusData(storageStatus);
         setCapacityData(capacity);
+        setInventoryFoamData(inventoryData);
         
         console.log('海绵数据模拟完成:', {
           volumeData,
@@ -154,6 +186,7 @@ export const FoamDataPage: React.FC = () => {
         const consumption = generateConsumptionData();
         const storageStatus = generateStorageStatusData();
         const capacity = generateCapacityData();
+        const inventoryData = generateInventoryFoamData();
         
         
         setFoamVolumeData(volumeData);
@@ -161,6 +194,7 @@ export const FoamDataPage: React.FC = () => {
         setConsumptionData(consumption);
         setStorageStatusData(storageStatus);
         setCapacityData(capacity);
+        setInventoryFoamData(inventoryData);
       }
     };
     
@@ -174,12 +208,14 @@ export const FoamDataPage: React.FC = () => {
       const consumption = generateConsumptionData();
       const storageStatus = generateStorageStatusData();
       const capacity = generateCapacityData();
+      const inventoryData = generateInventoryFoamData();
       
       setFoamVolumeData(volumeData);
       setFoamCountData(countData);
       setConsumptionData(consumption);
       setStorageStatusData(storageStatus);
       setCapacityData(capacity);
+      setInventoryFoamData(inventoryData);
     }, 30000);
     
     return () => clearInterval(timer);
@@ -205,7 +241,7 @@ export const FoamDataPage: React.FC = () => {
         {/* 左侧卡片3 */}
         <div className="flex-[1] min-h-0">
           <Card title="绵种库存" className="h-full">
-           
+            <InventoryFoamChart data={inventoryFoamData} />
           </Card>
         </div>
       </div>

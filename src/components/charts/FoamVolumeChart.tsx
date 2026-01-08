@@ -1,5 +1,5 @@
 import React from 'react';
-import { BarChart, Bar, XAxis, Tooltip, ResponsiveContainer, LabelList, Cell } from 'recharts';
+import { BarChart, Bar, XAxis, Tooltip, ResponsiveContainer, LabelList,CartesianGrid, Cell } from 'recharts';
 
 interface FoamVolumeData {
   foamType: string;
@@ -33,7 +33,9 @@ export const FoamVolumeChart: React.FC<FoamVolumeChartProps> = ({ data, type }) 
   return (
     <div className="w-full h-full">
       <ResponsiveContainer width="100%" height="100%">
+        
         <BarChart data={data} margin={{ top: 10, right: 10, left: 10, bottom: 45}}>
+            <CartesianGrid strokeDasharray="3 3" stroke="#334155" opacity={0.3} vertical={false} />
           <XAxis 
             dataKey="foamType" 
             stroke="#94a3b8"
@@ -43,7 +45,7 @@ export const FoamVolumeChart: React.FC<FoamVolumeChartProps> = ({ data, type }) 
             tick={{ fill: '#94a3b8', angle: -45, textAnchor: 'end' }}
             interval={0}
           />
-
+         
           <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(255, 255, 255, 0.05)' }} />
           <Bar 
             dataKey="totalVolume" 
