@@ -31,8 +31,10 @@ export const InventoryRatioChart: React.FC<{ data: any[] }> = ({ data }) => {
   ];
 
   return (
-    <div className="w-full h-full relative">
-      <ResponsiveContainer width="100%" height="100%">
+    <div className="w-full h-full flex">
+      {/* 饼图部分 */}
+      <div className="flex-1">
+        <ResponsiveContainer width="100%" height="100%">
         <PieChart>
           {/* 外层环 - 体积数据 */}
           <Pie
@@ -114,29 +116,21 @@ export const InventoryRatioChart: React.FC<{ data: any[] }> = ({ data }) => {
           </text>
         </PieChart>
       </ResponsiveContainer>
+      </div>
       
-      {/* 图例 - 底部 */}
-      <div className="absolute bottom-1 left-0 right-0 flex justify-center gap-3 flex-wrap">
-        <div className="flex items-center gap-1">
-          <span className="w-2 h-2 rounded-full bg-[#ef4444]"></span>
-          <span className="text-xs text-slate-300">半泡个数</span>
-         
-        </div>
-        <div className="flex items-center gap-1">
-          <span className="w-2 h-2 rounded-full bg-[#06b6d4]"></span>
-          <span className="text-xs text-slate-300">整泡个数</span>
-        
-        </div>
-        <div className="flex items-center gap-1">
-          <span className="w-2 h-2 rounded-full bg-[#f59e0b]"></span>
-          <span className="text-xs text-slate-300">半泡体积</span>
-        
-        </div>
-        <div className="flex items-center gap-1">
-          <span className="w-2 h-2 rounded-full bg-[#10b981]"></span>
-          <span className="text-xs text-slate-300">整泡体积</span>
-       
-        </div>
+      {/* 图例部分 - 左右布局 */}
+      <div className="w-40 h-full flex flex-col justify-center items-start gap-2 p-4 overflow-y-auto">
+        {[...countData, ...volumeData].map((entry, index) => (
+          <div key={`legend-${index}`} className="flex items-center gap-2">
+            <span 
+              className="w-3 h-3 rounded-full" 
+              style={{ backgroundColor: entry.color }}
+            ></span>
+            <span className="text-xs text-slate-300/70">
+              {entry.name}
+            </span>
+          </div>
+        ))}
       </div>
     </div>
   );
