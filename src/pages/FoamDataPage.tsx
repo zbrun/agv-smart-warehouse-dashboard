@@ -264,7 +264,7 @@ export const FoamDataPage: React.FC = () => {
         {/* 左侧卡片2 */}
         <div className="flex-[1] min-h-0">
           <Card 
-            title="绵种月度累计用量" 
+            title="绵种月度用量" 
             className="h-full"
             headerAction={
               <div className="flex  items-end gap-1 text-xs">
@@ -289,7 +289,7 @@ export const FoamDataPage: React.FC = () => {
         {/* 左侧卡片3 */}
         <div className="flex-[1] min-h-0">
           <Card 
-            title="绵种库存" 
+            title="绵种库存统计" 
             className="h-full"
             headerAction={
               <div className="flex gap-1 text-xs">
@@ -344,7 +344,7 @@ export const FoamDataPage: React.FC = () => {
             <HalfFoamCountRatioPieChart data={inventoryFoamData} />
           </Card>
         </div>
-        {/* 右侧卡片2：库存绵种占比 */}
+        {/* 右侧卡片2：绵种占比 */}
         <div className="flex-[1] min-h-0">
           <Card title="绵种占比" className="h-full" showRoundedCorners={false}>
             <InventoryFoamTypePieChart data={inventoryFoamData} />

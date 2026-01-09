@@ -101,7 +101,7 @@ export const InventoryFoamTypePieChart: React.FC<{ data: any[] }> = ({ data }) =
         <text
           x={x}
           y={y}
-          fill="white"
+          fill="rgba(255, 255, 255, 0.7)"
           textAnchor={x > cx ? 'start' : 'end'}
           dominantBaseline="central"
           fontSize={10}
@@ -123,55 +123,76 @@ export const InventoryFoamTypePieChart: React.FC<{ data: any[] }> = ({ data }) =
   };
 
   return (
-    <ResponsiveContainer width="100%" height="100%">
-      <PieChart>
-        <Pie
-          data={pieData}
-          cx="50%"
-          cy="50%"
-          innerRadius={70}
-          outerRadius={120}
-          paddingAngle={2}
-          dataKey="value"
-          labelLine={false}
-          label={renderCustomizedLabel}
-        >
-          {pieData.map((entry, index) => (
-            <Cell key={`cell-${index}`} fill={entry.color} stroke="none" />
-          ))}
-          <LabelList
-            dataKey="percentage"
-            position="inside"
-            formatter={(value) => `${value}%`}
-            fill="white"
-            fontSize={12}
-            fontWeight="bold"
-          />
-        </Pie>
-        <Tooltip
-          formatter={(value, name, props) => {
-            const payload = props.payload;
-            return [
-              `${value} m³ (${payload.percentage}%)`,
-              `${payload.name} (${payload.count}个)`
-            ];
-          }}
-          contentStyle={{
-            backgroundColor: '#1e293b',
-            border: '1px solid #334155',
-            borderRadius: '4px',
-            fontSize: '12px'
-          }}
-        />
-        {/* 中心文字 */}
-        <text x="50%" y="50%" textAnchor="middle" fill="#ffffff" fontSize={14} fontWeight="bold">
-          绵种占比
-        </text>
-        <text x="50%" y="65%" textAnchor="middle" fill="#93a2b7" fontSize={10}>
-          体积总计: {totalVolume} m³
-        </text>
-      </PieChart>
-    </ResponsiveContainer>
+    <div className="w-full h-full flex items-center">
+      {/* 饼图部分 */}
+      <div className="flex-1 h-full">
+        <ResponsiveContainer width="100%" height="100%">
+          <PieChart>
+            <Pie
+              data={pieData}
+              cx="50%"
+              cy="50%"
+              innerRadius={70}
+              outerRadius={120}
+              paddingAngle={2}
+              dataKey="value"
+              labelLine={false}
+              label={renderCustomizedLabel}
+            >
+              {pieData.map((entry, index) => (
+                <Cell key={`cell-${index}`} fill={entry.color} stroke="none" />
+              ))}
+              <LabelList
+                dataKey="percentage"
+                position="inside"
+                formatter={(value) => `${value}%`}
+                fill="white"
+                fontSize={12}
+                fontWeight="bold"
+              />
+            </Pie>
+            <Tooltip
+              formatter={(value, name, props) => {
+                const payload = props.payload;
+                return [
+                  `${value} m³ (${payload.percentage}%)`,
+                  `${payload.name} (${payload.count}个)`
+                ];
+              }}
+              contentStyle={{
+                backgroundColor: '#1d293d',
+                border: '1px solid #334155',
+                borderRadius: '4px',
+                fontSize: '12px',
+                color: '#ffffff'
+              }}
+            />
+            {/* 中心文字 */}
+            <text x="50%" y="50%" textAnchor="middle" fill="rgba(255, 255, 255, 0.7)" fontSize={14} fontWeight="bold">
+              绵种占比
+            </text>
+            <text x="50%" y="65%" textAnchor="middle" fill="rgba(147, 162, 183, 0.7)" fontSize={10}>
+              体积总计: {totalVolume} m³
+            </text>
+          </PieChart>
+        </ResponsiveContainer>
+      </div>
+      
+      {/* 图例部分 */}
+      <div className="w-40 h-full flex flex-col justify-center items-start gap-2 p-4 overflow-y-auto">
+        {pieData.map((entry, index) => (
+          <div key={`legend-${index}`} className="flex items-center gap-2">
+            <span 
+              className="w-3 h-3 rounded-full" 
+              style={{ backgroundColor: entry.color }}
+            ></span>
+            <span className="text-xs text-slate-300/70 truncate">
+              {entry.name}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
   );
 };
 

@@ -101,10 +101,11 @@ export const InventoryRatioChart: React.FC<{ data: any[] }> = ({ data }) => {
               }
             }}
             contentStyle={{
-              backgroundColor: '#1e293b',
+              backgroundColor: '#1d293d',
               border: '1px solid #334155',
               borderRadius: '4px',
-              fontSize: '12px'
+              fontSize: '12px',
+              color: '#ffffff'
             }}
           />
           {/* 中心文字 */}
