@@ -119,22 +119,22 @@ export const InventoryRatioChart: React.FC<{ data: any[] }> = ({ data }) => {
         <div className="flex items-center gap-1">
           <span className="w-2 h-2 rounded-full bg-[#ef4444]"></span>
           <span className="text-xs text-slate-300">半泡个数</span>
-          <span className="text-xs text-slate-400">{halfCount}个 ({halfCountRatio}%)</span>
+         
         </div>
         <div className="flex items-center gap-1">
           <span className="w-2 h-2 rounded-full bg-[#06b6d4]"></span>
           <span className="text-xs text-slate-300">整泡个数</span>
-          <span className="text-xs text-slate-400">{fullCount}个 ({fullCountRatio}%)</span>
+        
         </div>
         <div className="flex items-center gap-1">
           <span className="w-2 h-2 rounded-full bg-[#f59e0b]"></span>
           <span className="text-xs text-slate-300">半泡体积</span>
-          <span className="text-xs text-slate-400">{halfVolume}m³ ({halfVolumeRatio}%)</span>
+        
         </div>
         <div className="flex items-center gap-1">
           <span className="w-2 h-2 rounded-full bg-[#10b981]"></span>
           <span className="text-xs text-slate-300">整泡体积</span>
-          <span className="text-xs text-slate-400">{fullVolume}m³ ({fullVolumeRatio}%)</span>
+       
         </div>
       </div>
     </div>

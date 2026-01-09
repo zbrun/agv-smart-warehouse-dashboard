@@ -246,7 +246,6 @@ export const EfficiencyChart: React.FC<{ data: ChartDataPoint[] }> = ({ data }) 
 // Export new foam-related chart components
 export { FoamVolumeChart } from './FoamVolumeChart';
 export { FoamCountChart } from './FoamCountChart';
-export { StorageStatusChart } from './StorageStatusChart';
 export { InventoryCapacityChart } from './InventoryCapacityChart';
 
 // --- 4. Two Car Comparison Bar Chart ---

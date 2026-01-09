@@ -2,12 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { Card } from '../components/Card';
 import { 
   FoamVolumeChart, 
-  StorageStatusChart,
-  InventoryCapacityChart,
   InventoryFoamChart
 } from '../components/charts/DashboardCharts';
 import { InventoryRatioChart } from '../components/charts/InventoryRatioChart';
 import InventoryFoamTypePieChart from '../components/charts/InventoryFoamTypePieChart';
+import HalfFoamCountRatioPieChart from '../components/charts/HalfFoamCountRatioPieChart';
 import { fetchCarReportData } from '../services/api';
 
 // Mock data for foam-related information
@@ -334,19 +333,19 @@ export const FoamDataPage: React.FC = () => {
       <div className="w-[30%] min-h-0 flex flex-col gap-2">
         {/* 右侧卡片1 */}
         <div className="flex-[1] min-h-0">
-          <Card title="库位状态分布" className="h-full" showRoundedCorners={false}>
-            <StorageStatusChart data={storageStatusData} />
+          <Card title="半泡占比" className="h-full" showRoundedCorners={false}>
+            <HalfFoamCountRatioPieChart data={inventoryFoamData} />
           </Card>
         </div>
         {/* 右侧卡片2：库存绵种占比 */}
         <div className="flex-[1] min-h-0">
-          <Card title="库存绵种占比" className="h-full" showRoundedCorners={false}>
+          <Card title="绵种占比" className="h-full" showRoundedCorners={false}>
             <InventoryFoamTypePieChart data={inventoryFoamData} />
           </Card>
         </div>
         {/* 右侧卡片3：绵种库存比例图 */}
         <div className="flex-[1] min-h-0">
-          <Card title="绵种库存比例" className="h-full" showRoundedCorners={false}>
+          <Card title="库存占比" className="h-full" showRoundedCorners={false}>
             <InventoryRatioChart data={inventoryFoamData} />
           </Card>
         </div>
