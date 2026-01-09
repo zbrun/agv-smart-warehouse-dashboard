@@ -292,33 +292,40 @@ export const FoamDataPage: React.FC = () => {
             title="绵种库存" 
             className="h-full"
             headerAction={
-              <div className="flex flex-col text-xs">
-                <div className="flex gap-3">
-                  <div className="px-2 py-1 rounded">
-                    <span className="text-slate-400">总体积:</span>
-                    <span className="text-white font-bold ml-1">{inventoryFoamData.reduce((sum, item) => sum + item.totalCubes, 0)} m³</span>
+              <div className="flex gap-1 text-xs">
+                {/* 第一列 */}
+                <div className="flex flex-col gap-1">
+                  <div className="px-2 py-1 rounded flex">
+                    <span className="text-slate-400 w-10">总体积:</span>
+                    <span className="text-white font-bold">{inventoryFoamData.reduce((sum, item) => sum + item.totalCubes, 0)} m³</span>
                   </div>
-                  <div className="px-2 py-1 rounded">
-                    <span className="text-slate-400">整泡体积:</span>
-                    <span className="text-white font-bold ml-1">{inventoryFoamData.reduce((sum, item) => sum + item.fullCubes, 0)} m³</span>
-                  </div>
-                  <div className="px-2 py-1 rounded">
-                    <span className="text-slate-400">半泡体积:</span>
-                    <span className="text-white font-bold ml-1">{inventoryFoamData.reduce((sum, item) => sum + item.halfCubes, 0)} m³</span>
+                  <div className="px-2 py-1 rounded flex">
+                    <span className="text-slate-400 w-10">总个数:</span>
+                    <span className="text-white font-bold">{inventoryFoamData.reduce((sum, item) => sum + item.totalCount, 0)} 个</span>
                   </div>
                 </div>
-                <div className="flex gap-3">
-                  <div className="px-2 py-1 rounded">
-                    <span className="text-slate-400">总个数:</span>
-                    <span className="text-white font-bold ml-1">{inventoryFoamData.reduce((sum, item) => sum + item.totalCount, 0)} 个</span>
+                
+                {/* 第二列 */}
+                <div className="flex flex-col gap-1">
+                  <div className="px-2 py-1 rounded flex">
+                    <span className="text-slate-400 w-14">整泡体积:</span>
+                    <span className="text-white font-bold">{inventoryFoamData.reduce((sum, item) => sum + item.fullCubes, 0)} m³</span>
                   </div>
-                  <div className="px-2 py-1 rounded">
-                    <span className="text-slate-400">整泡个数:</span>
-                    <span className="text-white font-bold ml-1">{inventoryFoamData.reduce((sum, item) => sum + item.fullCount, 0)} 个</span>
+                  <div className="px-2 py-1 rounded flex">
+                    <span className="text-slate-400 w-14">整泡个数:</span>
+                    <span className="text-white font-bold">{inventoryFoamData.reduce((sum, item) => sum + item.fullCount, 0)} 个</span>
                   </div>
-                  <div className="px-2 py-1 rounded">
-                    <span className="text-slate-400">半泡个数:</span>
-                    <span className="text-white font-bold ml-1">{inventoryFoamData.reduce((sum, item) => sum + item.halfCount, 0)} 个</span>
+                </div>
+                
+                {/* 第三列 */}
+                <div className="flex flex-col gap-1">
+                  <div className="px-2 py-1 rounded flex">
+                    <span className="text-slate-400 w-14">半泡体积:</span>
+                    <span className="text-white font-bold">{inventoryFoamData.reduce((sum, item) => sum + item.halfCubes, 0)} m³</span>
+                  </div>
+                  <div className="px-2 py-1 rounded flex">
+                    <span className="text-slate-400 w-14">半泡个数:</span>
+                    <span className="text-white font-bold">{inventoryFoamData.reduce((sum, item) => sum + item.halfCount, 0)} 个</span>
                   </div>
                 </div>
               </div>
