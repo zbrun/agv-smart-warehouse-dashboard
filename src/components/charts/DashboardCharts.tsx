@@ -368,7 +368,7 @@ export const InventoryFoamChart: React.FC<{ data: any[] }> = ({ data }) => {
         <BarChart data={data} margin={{ top: 10, right: 10, left: 10, bottom: 45 }}>
           <CartesianGrid strokeDasharray="3 3" stroke={COLORS.grid} opacity={0.3} vertical={false} />
           <XAxis 
-            dataKey="foamType" 
+            dataKey="type" 
             stroke={COLORS.text}
             fontSize={10}
             tickLine={false}
@@ -380,34 +380,36 @@ export const InventoryFoamChart: React.FC<{ data: any[] }> = ({ data }) => {
           <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(255, 255, 255, 0.05)' }} />
           <Legend verticalAlign="top" iconType="rect" wrapperStyle={{ fontSize: '11px' }} />
           <Bar 
-            dataKey="fullCubes" 
+            dataKey="completeVolume" 
             name="整泡立方" 
             fill={COLORS.success} 
             radius={[4, 4, 0, 0]} 
             maxBarSize={40}
             stackId="inventory"
+            valueAccessor={(value) => value / 1e9}
           >
             <LabelList 
-              dataKey="fullCubes" 
+              dataKey="completeVolume" 
               position="center" 
-              formatter={(value: number) => `${value}`} 
+              formatter={(value: number) => `${(value / 1e9).toFixed(2)}`} 
               fill="white" 
               fontSize={11} 
               fontWeight="bold"
             />
           </Bar>
           <Bar 
-            dataKey="halfCubes" 
+            dataKey="halfVolume" 
             name="半泡立方" 
             fill={COLORS.warning} 
             radius={[4, 4, 0, 0]} 
             maxBarSize={40}
             stackId="inventory"
+            valueAccessor={(value) => value / 1e9}
           >
             <LabelList 
-              dataKey="halfCubes" 
+              dataKey="halfVolume" 
               position="center" 
-              formatter={(value: number) => `${value}`} 
+              formatter={(value: number) => `${(value / 1e9).toFixed(2)}`} 
               fill="white" 
               fontSize={11} 
               fontWeight="bold"

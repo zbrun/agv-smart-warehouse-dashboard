@@ -75,20 +75,21 @@ const COLORS = [
 // --- 绵种占比饼图组件 ---
 export const InventoryFoamTypePieChart: React.FC<{ data: any[] }> = ({ data }) => {
   // 计算总体积
-  const totalVolume = data.reduce((sum, item) => sum + item.totalCubes, 0);
+  const totalVolume = 100;
   
   // 准备饼图数据
-  const pieData = data.map((item, index) => {
-    const volume = item.totalCubes;
-    const percentage = totalVolume > 0 ? Math.round((volume / totalVolume) * 100) : 0;
-    return {
-      name: item.foamType,
-      value: volume,
-      percentage,
-      count: item.totalCount,
-      color: COLORS[index % COLORS.length]
-    };
-  });
+  const pieData =[]
+  //  data.map((item, index) => {
+  //   const volume = item.totalCubes;
+  //   const percentage = totalVolume > 0 ? Math.round((volume / totalVolume) * 100) : 0;
+  //   return {
+  //     name: item.foamType,
+  //     value: volume,
+  //     percentage,
+  //     count: item.totalCount,
+  //     color: COLORS[index % COLORS.length]
+  //   };
+  // });
 
   // 自定义饼图标签
   const renderCustomizedLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, percent, index, name, value }: any) => {

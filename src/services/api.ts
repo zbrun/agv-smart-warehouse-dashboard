@@ -20,6 +20,48 @@ interface CarReportResponse {
   };
 }
 
+interface FoamConsumeResponse {
+  eid: number;
+  data: {
+   day: {
+    list:Array<{}>,
+    count:{
+      totalVolum:number,
+			totalHalfVolume:number,
+			totalCompleteVolum:number,
+    }
+   }
+  };
+}
+
+interface FoamCurrentResponse {
+  eid: number;
+  data: {
+    list:Array<{}>,
+    count:{
+      totalVolum:number,
+			totalHalfVolume:number,
+			totalCompleteVolum:number,
+			totalCount:number,
+			totalHalfCount:number,
+			completeCount:number
+    }
+   }
+};
+
+// Define the actual data structure returned by fetchFoamCurrentData
+export interface FoamCurrentData {
+  list: Array<{}>;
+  count: {
+    totalVolum: number;
+    totalHalfVolume: number;
+    totalCompleteVolum: number;
+    totalCount: number;
+    totalHalfCount: number;
+    completeCount: number;
+  };
+};
+
 // Define the parsed API data type
 interface ParsedCarReportData {
   total: number;
@@ -62,3 +104,33 @@ export const fetchCarReportData = async (): Promise<ParsedCarReportData> => {
     throw error;
   }
 };
+
+//新增foamcurrent数据解析
+export const fetchFoamCurrentData = async (): Promise<FoamCurrentData> => {
+  try {
+    
+    const response = await fetch("http://192.168.2.8:8011/v1/report/invSum?dataType=current");
+    const data: FoamCurrentResponse = await response.json();
+    if (data.eid === 0) {
+       const currenData: FoamCurrentData = data.data;
+       return currenData;
+    }
+    
+    // 如果eid不为0，返回一个默认的空数据结构
+    return {
+      list: [],
+      count: {
+        totalVolum: 0,
+        totalHalfVolume: 0,
+        totalCompleteVolum: 0,
+        totalCount: 0,
+        totalHalfCount: 0,
+        completeCount: 0
+      }
+    };
+  } catch (error) {
+    throw error;
+  }
+};
+
+

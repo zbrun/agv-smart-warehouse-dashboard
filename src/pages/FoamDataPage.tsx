@@ -7,7 +7,7 @@ import {
 import { InventoryRatioChart } from '../components/charts/InventoryRatioChart';
 import InventoryFoamTypePieChart from '../components/charts/InventoryFoamTypePieChart';
 import HalfFoamCountRatioPieChart from '../components/charts/HalfFoamCountRatioPieChart';
-import { fetchCarReportData } from '../services/api';
+import { fetchFoamCurrentData,FoamCurrentData } from '../services/api';
 
 // Mock data for foam-related information
 const generateMockFoamData = () => {
@@ -153,15 +153,24 @@ export const FoamDataPage: React.FC = () => {
     empty: 0
   });
   const [capacityData, setCapacityData] = useState<any[]>([]);
-  const [inventoryFoamData, setInventoryFoamData] = useState<any[]>([]);
+  const [inventoryFoamData, setInventoryFoamData] = useState<FoamCurrentData>({
+    list: [],
+    count: {
+      totalVolum: 0,
+      totalHalfVolume: 0,
+      totalCompleteVolum: 0,
+      totalCount: 0,
+      totalHalfCount: 0,
+      completeCount: 0,
+    }
+  });
 
   useEffect(() => {
     const loadData = async () => {
       try {
         // 尝试从API获取数据，如果失败则继续使用模拟数据
-        const data = await fetchCarReportData();
-        console.log('API数据获取成功:', data);
-        setApiData(data);
+        const currentData = await fetchFoamCurrentData();
+        console.log('API数据获取成功:', currentData);
         
         // 使用改进的模拟数据生成器
         const volumeData = generateMockFoamData();
@@ -169,7 +178,6 @@ export const FoamDataPage: React.FC = () => {
         const consumption = generateConsumptionData();
         const storageStatus = generateStorageStatusData();
         const capacity = generateCapacityData();
-        const inventoryData = generateInventoryFoamData();
         
       
         setFoamVolumeData(volumeData);
@@ -177,58 +185,14 @@ export const FoamDataPage: React.FC = () => {
         setConsumptionData(consumption);
         setStorageStatusData(storageStatus);
         setCapacityData(capacity);
-        setInventoryFoamData(inventoryData);
-        
-        console.log('海绵数据模拟完成:', {
-          volumeData,
-          countData,
-          consumption,
-          storageStatus,
-          capacity
-        });
+        setInventoryFoamData(currentData);
         
       } catch (error) {
-        console.log('API数据获取失败，使用模拟数据:', error);
-        
-        // 即使API失败，也生成模拟数据
-        const volumeData = generateMockFoamData();
-        const countData = generateMockFoamData();
-        const consumption = generateConsumptionData();
-        const storageStatus = generateStorageStatusData();
-        const capacity = generateCapacityData();
-        const inventoryData = generateInventoryFoamData();
-        
-        
-        setFoamVolumeData(volumeData);
-        setFoamCountData(countData);
-        setConsumptionData(consumption);
-        setStorageStatusData(storageStatus);
-        setCapacityData(capacity);
-        setInventoryFoamData(inventoryData);
       }
     };
     
     // 立即加载数据
     loadData();
-    
-    // 设置定时刷新（每30秒）
-    const timer = setInterval(() => {
-      const volumeData = generateMockFoamData();
-      const countData = generateMockFoamData();
-      const consumption = generateConsumptionData();
-      const storageStatus = generateStorageStatusData();
-      const capacity = generateCapacityData();
-      const inventoryData = generateInventoryFoamData();
-      
-      setFoamVolumeData(volumeData);
-      setFoamCountData(countData);
-      setConsumptionData(consumption);
-      setStorageStatusData(storageStatus);
-      setCapacityData(capacity);
-      setInventoryFoamData(inventoryData);
-    }, 30000);
-    
-    return () => clearInterval(timer);
   }, []);
 
   return (
@@ -258,7 +222,7 @@ export const FoamDataPage: React.FC = () => {
             }
           >
             {/* 绵种当日用量 */}
-            <FoamVolumeChart data={foamVolumeData} type="day"/>
+            {/* <FoamVolumeChart data={foamVolumeData} type="day"/> */}
           </Card>
         </div>
         {/* 左侧卡片2 */}
@@ -283,7 +247,7 @@ export const FoamDataPage: React.FC = () => {
               </div>
             }
           >
-            <FoamVolumeChart data={foamCountData} type="month" />
+            {/* <FoamVolumeChart data={foamCountData} type="month" /> */}
           </Card>
         </div>
         {/* 左侧卡片3 */}
@@ -297,11 +261,11 @@ export const FoamDataPage: React.FC = () => {
                 <div className="flex flex-col gap-1">
                   <div className="px-2 py-1 rounded flex">
                     <span className="text-slate-400 w-10">总体积:</span>
-                    <span className="text-white font-bold">{inventoryFoamData.reduce((sum, item) => sum + item.totalCubes, 0)} m³</span>
+                    <span className="text-white font-bold">{inventoryFoamData.count.totalVolum} m³</span>
                   </div>
                   <div className="px-2 py-1 rounded flex">
                     <span className="text-slate-400 w-10">总个数:</span>
-                    <span className="text-white font-bold">{inventoryFoamData.reduce((sum, item) => sum + item.totalCount, 0)} 个</span>
+                    <span className="text-white font-bold">{inventoryFoamData.count.totalCount} 个</span>
                   </div>
                 </div>
                 
@@ -309,11 +273,11 @@ export const FoamDataPage: React.FC = () => {
                 <div className="flex flex-col gap-1">
                   <div className="px-2 py-1 rounded flex">
                     <span className="text-slate-400 w-14">整泡体积:</span>
-                    <span className="text-white font-bold">{inventoryFoamData.reduce((sum, item) => sum + item.fullCubes, 0)} m³</span>
+                    <span className="text-white font-bold">{inventoryFoamData.count.totalHalfVolume} m³</span>
                   </div>
                   <div className="px-2 py-1 rounded flex">
                     <span className="text-slate-400 w-14">整泡个数:</span>
-                    <span className="text-white font-bold">{inventoryFoamData.reduce((sum, item) => sum + item.fullCount, 0)} 个</span>
+                    <span className="text-white font-bold">{inventoryFoamData.count.totalHalfCount} 个</span>
                   </div>
                 </div>
                 
@@ -321,17 +285,17 @@ export const FoamDataPage: React.FC = () => {
                 <div className="flex flex-col gap-1">
                   <div className="px-2 py-1 rounded flex">
                     <span className="text-slate-400 w-14">半泡体积:</span>
-                    <span className="text-white font-bold">{inventoryFoamData.reduce((sum, item) => sum + item.halfCubes, 0)} m³</span>
+                    <span className="text-white font-bold">{inventoryFoamData.count.totalCompleteVolum} m³</span>
                   </div>
                   <div className="px-2 py-1 rounded flex">
                     <span className="text-slate-400 w-14">半泡个数:</span>
-                    <span className="text-white font-bold">{inventoryFoamData.reduce((sum, item) => sum + item.halfCount, 0)} 个</span>
+                    <span className="text-white font-bold">{inventoryFoamData.count.completeCount} 个</span>
                   </div>
                 </div>
               </div>
             }
           >
-            <InventoryFoamChart data={inventoryFoamData} />
+            <InventoryFoamChart data={inventoryFoamData.list} />
           </Card>
         </div>
       </div>
@@ -340,20 +304,16 @@ export const FoamDataPage: React.FC = () => {
       <div className="w-[30%] min-h-0 flex flex-col gap-2">
         {/* 右侧卡片1 */}
         <div className="flex-[1] min-h-0">
-          <Card title="半泡占比" className="h-full" showRoundedCorners={false}>
-            <HalfFoamCountRatioPieChart data={inventoryFoamData} />
-          </Card>
+          
         </div>
         {/* 右侧卡片2：绵种占比 */}
         <div className="flex-[1] min-h-0">
-          <Card title="绵种占比" className="h-full" showRoundedCorners={false}>
-            <InventoryFoamTypePieChart data={inventoryFoamData} />
-          </Card>
+        
         </div>
         {/* 右侧卡片3：绵种库存比例图 */}
         <div className="flex-[1] min-h-0">
-          <Card title="库存占比" className="h-full" showRoundedCorners={false}>
-            <InventoryRatioChart data={inventoryFoamData} />
+           <Card title="绵种占比" className="h-full" showRoundedCorners={false}>
+            {/* <InventoryFoamTypePieChart /> */}
           </Card>
         </div>
       </div>
