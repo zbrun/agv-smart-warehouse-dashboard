@@ -347,15 +347,17 @@ export const CarTaskTrendChart: React.FC<{ data: ChartDataPoint[] }> = ({ data }
 
 // --- 7. 库存绵种 (柱状图) ---
 export const InventoryFoamChart: React.FC<{ data: any[] }> = ({ data }) => {
+  // 确保 data 是一个数组
+  const chartData = Array.isArray(data) ? data : [];
   const CustomTooltip = ({ active, payload, label }: any) => {
     if (active && payload && payload.length) {
       const data = payload[0].payload;
       return (
         <div className="bg-slate-800 border border-slate-600 rounded-lg p-3 shadow-lg">
           <p className="text-cyan-400 font-medium">{`${label}`}</p>
-          <p className="text-white">{`整泡立方: ${data.fullCubes} m³`}</p>
-          <p className="text-white">{`半泡立方: ${data.halfCubes} m³`}</p>
-          <p className="text-white font-bold">{`总立方: ${data.totalCubes} m³`}</p>
+          <p className="text-white">{`整泡立方: ${(data.completeVolume / 1e9).toFixed(2)} m³`}</p>
+          <p className="text-white">{`半泡立方: ${(data.halfVolume / 1e9).toFixed(2)} m³`}</p>
+          <p className="text-white font-bold">{`总立方: ${((data.completeVolume + data.halfVolume) / 1e9).toFixed(2)} m³`}</p>
         </div>
       );
     }
@@ -365,7 +367,7 @@ export const InventoryFoamChart: React.FC<{ data: any[] }> = ({ data }) => {
   return (
     <div className="w-full h-full">
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data} margin={{ top: 10, right: 10, left: 10, bottom: 45 }}>
+        <BarChart data={chartData} margin={{ top: 10, right: 10, left: 10, bottom: 45 }}>
           <CartesianGrid strokeDasharray="3 3" stroke={COLORS.grid} opacity={0.3} vertical={false} />
           <XAxis 
             dataKey="type" 

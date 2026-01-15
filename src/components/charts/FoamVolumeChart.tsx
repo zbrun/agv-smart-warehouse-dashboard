@@ -17,10 +17,11 @@ export const FoamVolumeChart: React.FC<FoamVolumeChartProps> = ({ data, type }) 
   // 根据type属性定义颜色
   const barColor = type === 'day' ? '#06b6d4' : '#10b981';
 
+  // 确保 data 是一个数组
+  const chartData = Array.isArray(data) ? data : [];
+  
   // 计算总体积、半泡体积和整泡体积的总和
-  const totalVolumeSum = data.reduce((sum, item) => sum + item.totalVolume, 0);
-  const fullVolumeSum = data.reduce((sum, item) => sum + item.fullVolume, 0);
-  const halfVolumeSum = data.reduce((sum, item) => sum + item.halfVolume, 0);
+  console.log("data",chartData);
 
   const CustomTooltip = ({ active, payload, label }: any) => {
     if (active && payload && payload.length) {
@@ -46,7 +47,7 @@ export const FoamVolumeChart: React.FC<FoamVolumeChartProps> = ({ data, type }) 
   return (
     <div className="w-full h-full relative bg-[#0a1023]">
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data} margin={{ top: 10, right: 10, left: 10, bottom: 45}}>
+        <BarChart data={chartData} margin={{ top: 10, right: 10, left: 10, bottom: 45}}>
             <CartesianGrid strokeDasharray="3 3" stroke="#334155" opacity={0.3} vertical={false} />
           <XAxis 
             dataKey="foamType" 

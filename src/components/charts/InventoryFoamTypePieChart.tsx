@@ -75,21 +75,20 @@ const COLORS = [
 // --- 绵种占比饼图组件 ---
 export const InventoryFoamTypePieChart: React.FC<{ data: any[] }> = ({ data }) => {
   // 计算总体积
-  const totalVolume = 100;
+  const totalVolume = data.reduce((sum, item) => sum + (item.completeVolume / 1e9), 0);
   
   // 准备饼图数据
-  const pieData =[]
-  //  data.map((item, index) => {
-  //   const volume = item.totalCubes;
-  //   const percentage = totalVolume > 0 ? Math.round((volume / totalVolume) * 100) : 0;
-  //   return {
-  //     name: item.foamType,
-  //     value: volume,
-  //     percentage,
-  //     count: item.totalCount,
-  //     color: COLORS[index % COLORS.length]
-  //   };
-  // });
+  const pieData = data.map((item, index) => {
+    const volume = item.completeVolume / 1e9;
+    const percentage = totalVolume > 0 ? Math.round((volume / totalVolume) * 100) : 0;
+    return {
+      name: item.type,
+      value: volume,
+      percentage,
+      count: item.completeCount,
+      color: COLORS[index % COLORS.length]
+    };
+  });
 
   // 自定义饼图标签
   const renderCustomizedLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, percent, index, name, value }: any) => {
@@ -128,14 +127,15 @@ export const InventoryFoamTypePieChart: React.FC<{ data: any[] }> = ({ data }) =
       {/* 饼图部分 */}
       <div className="flex-1 h-full">
         <ResponsiveContainer width="100%" height="100%">
-          <PieChart>
+          <PieChart margin={{ top: 10, right: 10, left: 10, bottom: 10}}>
             <Pie
               data={pieData}
               cx="50%"
               cy="50%"
               innerRadius={70}
-              outerRadius={120}
-              paddingAngle={2}
+              outerRadius={100}
+              paddingAngle={0}
+              padding={10}
               dataKey="value"
               labelLine={false}
               label={renderCustomizedLabel}
@@ -173,7 +173,7 @@ export const InventoryFoamTypePieChart: React.FC<{ data: any[] }> = ({ data }) =
               绵种占比
             </text>
             <text x="50%" y="65%" textAnchor="middle" fill="rgba(147, 162, 183, 0.7)" fontSize={10}>
-              体积总计: {totalVolume} m³
+              体积总计: {totalVolume.toFixed(2)} m³
             </text>
           </PieChart>
         </ResponsiveContainer>

@@ -30,8 +30,34 @@ interface FoamConsumeResponse {
 			totalHalfVolume:number,
 			totalCompleteVolum:number,
     }
+   },
+   month:{
+     list:Array<{}>,
+      count:{
+        totalVolum:number,
+        totalHalfVolume:number,
+        totalCompleteVolum:number,
+      }
    }
   };
+}
+export interface FoamConsumeData {
+  day: {
+    list:Array<{}>,
+    count:{
+      totalVolum:number,
+			totalHalfVolume:number,
+			totalCompleteVolum:number,
+    }
+   },
+   month:{
+     list:Array<{}>,
+      count:{
+        totalVolum:number,
+        totalHalfVolume:number,
+        totalCompleteVolum:number,
+      }
+   }
 }
 
 interface FoamCurrentResponse {
@@ -133,4 +159,34 @@ export const fetchFoamCurrentData = async (): Promise<FoamCurrentData> => {
   }
 };
 
-
+export const fetchFoamConsumeData = async (): Promise<FoamConsumeData> => {
+  try {
+    
+    const response = await fetch("http://192.168.2.8:8011/v1/report/invSum?dataType=consume");
+    const data: FoamConsumeResponse = await response.json();
+    if (data.eid === 0) {
+       return data.data;
+    }
+    // 如果eid不为0，返回一个默认的空数据结构
+    return {
+        day: {
+          list: [],
+          count: {
+            totalVolum: 0,
+            totalHalfVolume: 0,
+            totalCompleteVolum: 0
+          }
+        },
+        month: {
+          list: [],
+          count: {
+            totalVolum: 0,
+            totalHalfVolume: 0,
+            totalCompleteVolum: 0
+          }
+        }
+    };
+  } catch (error) {
+    throw error;
+  }
+};
