@@ -30,13 +30,13 @@ export const FoamVolumeChart: React.FC<FoamVolumeChartProps> = ({ data, type }) 
         <div className="bg-slate-800 border border-slate-600 rounded-lg p-3 shadow-lg">
           <p className="text-cyan-400 font-medium">{`${label}`}</p>
           <p className="text-white">
-            {`总体积: ${data.totalVolume} m³`}
+            {`总体积: ${((data.completeVolume + data.halfVolume) / 1e9).toFixed(2)} m³`}
           </p>
           <p className="text-white">
-            {`整泡体积: ${data.fullVolume} m³`}
+            {`整泡体积: ${(data.completeVolume / 1e9).toFixed(2)} m³`}
           </p>
           <p className="text-white">
-            {`半泡体积: ${data.halfVolume} m³`}
+            {`半泡体积: ${(data.halfVolume / 1e9).toFixed(2)} m³`}
           </p>
         </div>
       );
@@ -50,7 +50,7 @@ export const FoamVolumeChart: React.FC<FoamVolumeChartProps> = ({ data, type }) 
         <BarChart data={chartData} margin={{ top: 10, right: 10, left: 10, bottom: 45}}>
             <CartesianGrid strokeDasharray="3 3" stroke="#334155" opacity={0.3} vertical={false} />
           <XAxis 
-            dataKey="foamType" 
+            dataKey="type" 
             stroke="#94a3b8"
             fontSize={10}
             tickLine={false}
@@ -61,18 +61,20 @@ export const FoamVolumeChart: React.FC<FoamVolumeChartProps> = ({ data, type }) 
          
           <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(255, 255, 255, 0.05)' }} />
           <Bar 
-            dataKey="totalVolume" 
+            dataKey="completeVolume" 
             name="总立方"
             fill={barColor} 
             radius={[4, 4, 0, 0]}
             maxBarSize={40}
+            valueAccessor={(value) => value / 1e9}
           >
             <LabelList 
-              dataKey="totalVolume" 
+              dataKey="completeVolume" 
               position="top" 
               fill="#94a3b8" 
               fontSize={12} 
               fontWeight="bold"
+              formatter={(value: number) => `${(value / 1e9).toFixed(2)}`}
             />
           </Bar>
         </BarChart>

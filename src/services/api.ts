@@ -163,11 +163,19 @@ export const fetchFoamConsumeData = async (): Promise<FoamConsumeData> => {
   try {
     
     const response = await fetch("http://192.168.2.8:8011/v1/report/invSum?dataType=consume");
+    
+    // 检查响应是否成功
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    
     const data: FoamConsumeResponse = await response.json();
-    if (data.eid === 0) {
+    console.log("API response:", data);
+    
+    if (data.eid === 0 && data.data) {
        return data.data;
     }
-    // 如果eid不为0，返回一个默认的空数据结构
+    // 如果eid不为0或data不存在，返回一个默认的空数据结构
     return {
         day: {
           list: [],
@@ -187,6 +195,25 @@ export const fetchFoamConsumeData = async (): Promise<FoamConsumeData> => {
         }
     };
   } catch (error) {
-    throw error;
+    console.error("Error fetching foam consume data:", error);
+    // 发生错误时返回默认的空数据结构
+    return {
+        day: {
+          list: [],
+          count: {
+            totalVolum: 0,
+            totalHalfVolume: 0,
+            totalCompleteVolum: 0
+          }
+        },
+        month: {
+          list: [],
+          count: {
+            totalVolum: 0,
+            totalHalfVolume: 0,
+            totalCompleteVolum: 0
+          }
+        }
+    };
   }
 };

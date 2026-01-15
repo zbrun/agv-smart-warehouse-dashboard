@@ -49,18 +49,24 @@ export const FoamDataPage: React.FC = () => {
       try {
         // 尝试从API获取数据，如果失败则继续使用模拟数据
         const currentData = await fetchFoamCurrentData();
+        console.log("currentData", currentData);
         const consumeData = await fetchFoamConsumeData();
-        console.log("consumeData",consumeData);
+        console.log("consumeData", consumeData);
         setFoamVolumeData(consumeData);
         setInventoryFoamData(currentData);
-        console.log("foamVolumeData",foamVolumeData);
       } catch (error) {
+        console.error("Error loading data:", error);
       }
     };
     
     // 立即加载数据
     loadData();
   }, []);
+
+  // 监听 foamVolumeData 的变化
+  useEffect(() => {
+    console.log("foamVolumeData updated:", foamVolumeData);
+  }, [foamVolumeData]);
 
   return (
     <div className="flex h-full w-full gap-2">
@@ -101,20 +107,20 @@ export const FoamDataPage: React.FC = () => {
               <div className="flex  items-end gap-1 text-xs">
                 <div className="px-2 py-1 rounded">
                   <span className="text-slate-400">总体积:</span>
-                  <span className="text-white font-bold ml-1">{foamCountData.reduce((sum, item) => sum + item.totalVolume, 0)} m³</span>
+                  <span className="text-white font-bold ml-1">{(foamVolumeData.month.count.totalVolum / 1e9).toFixed(2)} m³</span>
                 </div>
                 <div className="px-2 py-1 rounded">
                   <span className="text-slate-400">整泡体积:</span>
-                  <span className="text-white font-bold ml-1">{foamCountData.reduce((sum, item) => sum + item.fullVolume, 0)} m³</span>
+                  <span className="text-white font-bold ml-1">{(foamVolumeData.month.count.totalCompleteVolum / 1e9).toFixed(2)} m³</span>
                 </div>
                 <div className="px-2 py-1 rounded">
                   <span className="text-slate-400">半泡体积:</span>
-                  <span className="text-white font-bold ml-1">{foamCountData.reduce((sum, item) => sum + item.halfVolume, 0)} m³</span>
+                  <span className="text-white font-bold ml-1">{(foamVolumeData.month.count.totalHalfVolume / 1e9).toFixed(2)} m³</span>
                 </div>
               </div>
             }
           >
-            {/* <FoamVolumeChart data={foamCountData} type="month" /> */}
+            <FoamVolumeChart data={foamVolumeData.month.list} type="month" />
           </Card>
         </div>
         {/* 左侧卡片3 */}
@@ -172,13 +178,13 @@ export const FoamDataPage: React.FC = () => {
         {/* 右侧卡片1 */}
         <div className="flex-[1] min-h-0">
             <Card title="日消耗绵种占比" className="h-full" showRoundedCorners={false}>
-            <InventoryFoamTypePieChart data={inventoryFoamData.list}/>
+            <InventoryFoamTypePieChart data={foamVolumeData.day.list}/>
           </Card>
         </div>
         {/* 右侧卡片2：绵种占比 */}
         <div className="flex-[1] min-h-0">
               <Card title="月消耗绵种占比" className="h-full" showRoundedCorners={false}>
-            <InventoryFoamTypePieChart data={inventoryFoamData.list}/>
+            <InventoryFoamTypePieChart data={foamVolumeData.month.list}/>
           </Card>
         </div>
         {/* 右侧卡片3：绵种库存比例图 */}
