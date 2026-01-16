@@ -9,8 +9,7 @@ function App() {
     <Router>
       <MainLayout>
         <Routes>
-          <Route path="/" element={<DashboardPage />} />
-          <Route path="/foam-data" element={<FoamDataPage />} />
+          <Route path="/" element={<FoamDataPage />} />
         </Routes>
       </MainLayout>
     </Router>

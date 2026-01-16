@@ -81,15 +81,15 @@ export const FoamDataPage: React.FC = () => {
               <div className="flex items-end gap-1 text-xs">
                 <div className="px-2 py-1 rounded">
                   <span className="text-slate-400">总体积:</span>
-                  <span className="text-white font-bold ml-1">{foamVolumeData.day.count.totalVolum} m³</span>
+                  <span className="text-white font-bold ml-1">{(foamVolumeData.day.count.totalVolum / 1e9).toFixed(2)} m³</span>
                 </div>
                 <div className="px-2 py-1 rounded">
                   <span className="text-slate-400">整泡体积:</span>
-                  <span className="text-white font-bold ml-1">{foamVolumeData.day.count.totalCompleteVolum} m³</span>
+                  <span className="text-white font-bold ml-1">{(foamVolumeData.day.count.totalCompleteVolum / 1e9).toFixed(2)} m³</span>
                 </div>
                 <div className="px-2 py-1 rounded">
                   <span className="text-slate-400">半泡体积:</span>
-                  <span className="text-white font-bold ml-1">{foamVolumeData.day.count.totalHalfVolume} m³</span>
+                  <span className="text-white font-bold ml-1">{(foamVolumeData.day.count.totalHalfVolume / 1e9).toFixed(2)} m³</span>
                 </div>
               </div>
             }

@@ -12,8 +12,7 @@ export const Header: React.FC = () => {
   }, []);
 
   const navItems = [
-    { path: '/', label: 'AGV监控', icon: BarChart3 },
-    { path: '/foam-data', label: '库存数据', icon: Database },
+    { path: '/', label: '库存数据', icon: BarChart3 },
   ];
 
   const isActivePath = (path: string) => {
