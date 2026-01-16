@@ -150,7 +150,7 @@ export const FoamDataPage: React.FC = () => {
                   </div>
                   <div className="px-2 py-1 rounded flex">
                     <span className="text-slate-400 w-14">整泡个数:</span>
-                    <span className="text-white font-bold">{inventoryFoamData.count.totalCompleteCount} 个</span>
+                    <span className="text-white font-bold">{inventoryFoamData.count.completeCount} 个</span>
                   </div>
                 </div>
                 
