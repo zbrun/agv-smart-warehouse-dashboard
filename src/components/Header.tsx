@@ -32,7 +32,7 @@ export const Header: React.FC = () => {
 
       <div className="flex items-center gap-4">
         <div className="p-2">
-           <img src="/image/256x256.png" className="w-6 h-6" />
+           <img src="/image/logo.png" className="w-10 h-10" />
         </div>
         <div>
           <h1 className="text-xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-white to-cyan-400 uppercase">

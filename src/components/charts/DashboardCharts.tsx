@@ -380,7 +380,7 @@ export const InventoryFoamChart: React.FC<{ data: any[] }> = ({ data }) => {
           />
          
           <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(255, 255, 255, 0.05)' }} />
-          <Bar 
+          <Bar
             dataKey="completeVolume" 
             name="整泡立方" 
             fill={COLORS.success} 

@@ -14,7 +14,6 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
       
       {/* 1. Header Area - Fixed Height */}
       <Header />
-
       <main className="flex-1 p-4 flex flex-col gap-4 overflow-hidden">
         {children}
       </main>
