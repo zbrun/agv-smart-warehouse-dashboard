@@ -77,6 +77,53 @@ export const FoamDataPage: React.FC = () => {
       {/* 左侧70% */}
       <div className="w-[70%] min-h-0 flex flex-col gap-2">
         {/* 左侧卡片1 */}
+          <div className="flex-[1] min-h-0">
+          <Card 
+            title="绵种当前库存" 
+            className="h-full"
+            headerAction={
+              <div className="flex gap-1 text-xs">
+                {/* 第一列 */}
+                <div className="flex flex-col gap-1">
+                  <div className="px-2 py-1 rounded flex">
+                    <span className="text-slate-400 w-10">总体积:</span>
+                    <span className="text-white font-bold">{(inventoryFoamData.count.totalVolum / 1e9).toFixed(2)} m³</span>
+                  </div>
+                  <div className="px-2 py-1 rounded flex">
+                    <span className="text-slate-400 w-10">总个数:</span>
+                    <span className="text-white font-bold">{inventoryFoamData.count.totalCount} 个</span>
+                  </div>
+                </div>
+                
+                {/* 第二列 */}
+                <div className="flex flex-col gap-1">
+                  <div className="px-2 py-1 rounded flex">
+                    <span className="text-slate-400 w-14">整泡体积:</span>
+                    <span className="text-white font-bold">{(inventoryFoamData.count.totalCompleteVolum / 1e9).toFixed(2)} m³</span>
+                  </div>
+                  <div className="px-2 py-1 rounded flex">
+                    <span className="text-slate-400 w-14">整泡个数:</span>
+                    <span className="text-white font-bold">{inventoryFoamData.count.completeCount} 个</span>
+                  </div>
+                </div>
+                
+                {/* 第三列 */}
+                <div className="flex flex-col gap-1">
+                  <div className="px-2 py-1 rounded flex">
+                    <span className="text-slate-400 w-14">半泡体积:</span>
+                    <span className="text-white font-bold">{(inventoryFoamData.count.totalHalfVolume / 1e9).toFixed(2)} m³</span>
+                  </div>
+                  <div className="px-2 py-1 rounded flex">
+                    <span className="text-slate-400 w-14">半泡个数:</span>
+                    <span className="text-white font-bold">{inventoryFoamData.count.totalHalfCount} 个</span>
+                  </div>
+                </div>
+              </div>
+            }
+          >
+            <InventoryFoamChart data={inventoryFoamData.list} />
+          </Card>
+        </div>
         <div className="flex-[1] min-h-0">
           <Card 
             title="绵种当日用量" 
@@ -128,58 +175,17 @@ export const FoamDataPage: React.FC = () => {
           </Card>
         </div>
         {/* 左侧卡片3 */}
-        <div className="flex-[1] min-h-0">
-          <Card 
-            title="绵种当前库存" 
-            className="h-full"
-            headerAction={
-              <div className="flex gap-1 text-xs">
-                {/* 第一列 */}
-                <div className="flex flex-col gap-1">
-                  <div className="px-2 py-1 rounded flex">
-                    <span className="text-slate-400 w-10">总体积:</span>
-                    <span className="text-white font-bold">{(inventoryFoamData.count.totalVolum / 1e9).toFixed(2)} m³</span>
-                  </div>
-                  <div className="px-2 py-1 rounded flex">
-                    <span className="text-slate-400 w-10">总个数:</span>
-                    <span className="text-white font-bold">{inventoryFoamData.count.totalCount} 个</span>
-                  </div>
-                </div>
-                
-                {/* 第二列 */}
-                <div className="flex flex-col gap-1">
-                  <div className="px-2 py-1 rounded flex">
-                    <span className="text-slate-400 w-14">整泡体积:</span>
-                    <span className="text-white font-bold">{(inventoryFoamData.count.totalCompleteVolum / 1e9).toFixed(2)} m³</span>
-                  </div>
-                  <div className="px-2 py-1 rounded flex">
-                    <span className="text-slate-400 w-14">整泡个数:</span>
-                    <span className="text-white font-bold">{inventoryFoamData.count.completeCount} 个</span>
-                  </div>
-                </div>
-                
-                {/* 第三列 */}
-                <div className="flex flex-col gap-1">
-                  <div className="px-2 py-1 rounded flex">
-                    <span className="text-slate-400 w-14">半泡体积:</span>
-                    <span className="text-white font-bold">{(inventoryFoamData.count.totalHalfVolume / 1e9).toFixed(2)} m³</span>
-                  </div>
-                  <div className="px-2 py-1 rounded flex">
-                    <span className="text-slate-400 w-14">半泡个数:</span>
-                    <span className="text-white font-bold">{inventoryFoamData.count.totalHalfCount} 个</span>
-                  </div>
-                </div>
-              </div>
-            }
-          >
-            <InventoryFoamChart data={inventoryFoamData.list} />
-          </Card>
-        </div>
+      
       </div>
       
       {/* 右侧30% */}
       <div className="w-[30%] min-h-0 flex flex-col gap-2">
         {/* 右侧卡片1 */}
+         <div className="flex-[1] min-h-0">
+           <Card title="库存绵种占比" className="h-full" showRoundedCorners={false}>
+            <InventoryFoamTypePieChart data={inventoryFoamData.list}/>
+          </Card>
+        </div>
         <div className="flex-[1] min-h-0">
             <Card title="日消耗绵种占比" className="h-full" showRoundedCorners={false}>
             <InventoryFoamTypePieChart data={foamVolumeData.day.list}/>
@@ -192,11 +198,7 @@ export const FoamDataPage: React.FC = () => {
           </Card>
         </div>
         {/* 右侧卡片3：绵种库存比例图 */}
-        <div className="flex-[1] min-h-0">
-           <Card title="库存绵种占比" className="h-full" showRoundedCorners={false}>
-            <InventoryFoamTypePieChart data={inventoryFoamData.list}/>
-          </Card>
-        </div>
+       
       </div>
     </div>
   );

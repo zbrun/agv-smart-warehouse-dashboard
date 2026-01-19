@@ -36,7 +36,7 @@ export const Header: React.FC = () => {
         </div>
         <div>
           <h1 className="text-xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-white to-cyan-400 uppercase">
-            杭州顾家仓储大屏
+            杭州外贸海绵数字化库存
           </h1>
           <p className="text-[10px] text-slate-400 tracking-widest">WCS 中央监控大屏</p>
         </div>
