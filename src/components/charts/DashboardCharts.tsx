@@ -380,7 +380,6 @@ export const InventoryFoamChart: React.FC<{ data: any[] }> = ({ data }) => {
           />
          
           <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(255, 255, 255, 0.05)' }} />
-          <Legend verticalAlign="top" iconType="rect" wrapperStyle={{ fontSize: '11px' }} />
           <Bar 
             dataKey="completeVolume" 
             name="整泡立方" 

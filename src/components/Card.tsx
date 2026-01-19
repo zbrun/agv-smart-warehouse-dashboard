@@ -22,12 +22,21 @@ export const Card: React.FC<CardProps> = ({ title, children, className = '', hea
       )}
       
       {title && (
-        <div className="flex justify-between items-center px-4 py-3 border-b border-slate-700/50 bg-slate-800/30">
-          <h3 className="text-cyan-400 font-bold text-lg tracking-wider uppercase flex items-center gap-2">
-            <span className="w-1 h-4 bg-cyan-500 rounded-full inline-block"></span>
-            {title}
-          </h3>
-          {headerAction}
+        <div className="flex items-center px-4 py-3 border-b border-slate-700/50 bg-slate-800/30">
+          {headerAction ? (
+            <>
+              <h3 className="text-cyan-400 font-bold text-lg tracking-wider uppercase flex items-center gap-2 flex-grow justify-center">
+                {title}
+              </h3>
+              <div className="ml-4">
+                {headerAction}
+              </div>
+            </>
+          ) : (
+            <h3 className="text-cyan-400 font-bold text-lg tracking-wider uppercase flex items-center gap-2 mx-auto">
+              {title}
+            </h3>
+          )}
         </div>
       )}
       <div className="flex-1 p-4 overflow-hidden relative">

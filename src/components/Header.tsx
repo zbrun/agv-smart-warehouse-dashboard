@@ -36,14 +36,14 @@ export const Header: React.FC = () => {
         </div>
         <div>
           <h1 className="text-xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-white to-cyan-400 uppercase">
-            WCS 智能仓储大屏
+            杭州顾家仓储大屏
           </h1>
-          <p className="text-[10px] text-slate-400 tracking-widest">AGV 中央监控大屏</p>
+          <p className="text-[10px] text-slate-400 tracking-widest">WCS 中央监控大屏</p>
         </div>
       </div>
 
       {/* Navigation Menu */}
-      <div className="flex items-center gap-1">
+      {/* <div className="flex items-center gap-1">
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive = isActivePath(item.path);
@@ -63,7 +63,7 @@ export const Header: React.FC = () => {
             </Link>
           );
         })}
-      </div>
+      </div> */}
 
       <div className="flex items-center gap-6">
          <div className="flex flex-col items-end">
