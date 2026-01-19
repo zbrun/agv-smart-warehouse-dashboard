@@ -49,9 +49,7 @@ export const FoamDataPage: React.FC = () => {
       try {
         // 尝试从API获取数据，如果失败则继续使用模拟数据
         const currentData = await fetchFoamCurrentData();
-        console.log("currentData", currentData);
         const consumeData = await fetchFoamConsumeData();
-        console.log("consumeData", consumeData);
         setFoamVolumeData(consumeData);
         setInventoryFoamData(currentData);
       } catch (error) {
@@ -61,6 +59,12 @@ export const FoamDataPage: React.FC = () => {
     
     // 立即加载数据
     loadData();
+    
+    // 设置定时器，每30秒重新加载数据
+    const intervalId = setInterval(loadData, 30000);
+    
+    // 清理函数，在组件卸载时清除定时器
+    return () => clearInterval(intervalId);
   }, []);
 
   // 监听 foamVolumeData 的变化
