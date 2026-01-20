@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Card } from '../components/Card';
-import { 
-  InventoryFoamChart,FoamVolumeChart
-} from '../components/charts/DashboardCharts';
+import { InventoryFoamChart } from '../components/charts/DashboardCharts';
+import { FoamVolumeChart } from '../components/charts/FoamVolumeChart';
 import InventoryFoamTypePieChart from '../components/charts/InventoryFoamTypePieChart';
 import { fetchFoamCurrentData,FoamCurrentData,fetchFoamConsumeData,FoamConsumeData } from '../services/api';
 

@@ -17,8 +17,8 @@ export const FoamVolumeChart: React.FC<FoamVolumeChartProps> = ({ data, type }) 
   // 根据type属性定义颜色
   const barColor = type === 'day' ? '#06b6d4' : '#10b981';
 
-  // 确保 data 是一个数组
-  const chartData = Array.isArray(data) ? data : [];
+  // 确保 data 是一个数组，并且过滤掉 completeVolume 和 halfVolume 都为0的数据项
+  const chartData = Array.isArray(data) ? data.filter(item => item.completeVolume > 0 || item.halfVolume > 0) : [];
   
   // 计算总体积、半泡体积和整泡体积的总和
   console.log("data",chartData);

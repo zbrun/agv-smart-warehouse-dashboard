@@ -78,17 +78,19 @@ export const InventoryFoamTypePieChart: React.FC<{ data: any[] }> = ({ data }) =
   const totalVolume = data.reduce((sum, item) => sum + (item.completeVolume / 1e9), 0);
   
   // 准备饼图数据
-  const pieData = data.map((item, index) => {
-    const volume = item.completeVolume / 1e9;
-    const percentage = totalVolume > 0 ? Math.round((volume / totalVolume) * 100) : 0;
-    return {
-      name: item.type,
-      value: volume,
-      percentage,
-      count: item.completeCount,
-      color: COLORS[index % COLORS.length]
-    };
-  });
+  const pieData = data
+    .map((item, index) => {
+      const volume = item.completeVolume / 1e9;
+      const percentage = totalVolume > 0 ? Math.round((volume / totalVolume) * 100) : 0;
+      return {
+        name: item.type,
+        value: volume,
+        percentage,
+        count: item.completeCount,
+        color: COLORS[index % COLORS.length]
+      };
+    })
+    .filter(item => item.value > 0 && item.percentage > 0); // 过滤掉值为0或百分比为0的数据项
 
   // 自定义饼图标签
   const renderCustomizedLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, percent, index, name, value }: any) => {

@@ -345,10 +345,13 @@ export const CarTaskTrendChart: React.FC<{ data: ChartDataPoint[] }> = ({ data }
   </ResponsiveContainer>
 );
 
+
+
 // --- 7. 库存绵种 (柱状图) ---
 export const InventoryFoamChart: React.FC<{ data: any[] }> = ({ data }) => {
-  // 确保 data 是一个数组
-  const chartData = Array.isArray(data) ? data : [];
+  // 确保 data 是一个数组，并且过滤掉 completeVolume 和 halfVolume 都为0的数据项
+  const chartData = Array.isArray(data) ? data.filter(item => item.completeVolume > 0) : [];
+  console.log("chartData",chartData)
   const CustomTooltip = ({ active, payload, label }: any) => {
     if (active && payload && payload.length) {
       const data = payload[0].payload;
@@ -380,24 +383,7 @@ export const InventoryFoamChart: React.FC<{ data: any[] }> = ({ data }) => {
           />
          
           <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(255, 255, 255, 0.05)' }} />
-          <Bar
-            dataKey="completeVolume" 
-            name="整泡立方" 
-            fill={COLORS.success} 
-            radius={[4, 4, 0, 0]} 
-            maxBarSize={40}
-            stackId="inventory"
-            valueAccessor={(value) => value / 1e9}
-          >
-            <LabelList 
-              dataKey="completeVolume" 
-              position="center" 
-              formatter={(value: number) => `${(value / 1e9).toFixed(2)}`} 
-              fill="white" 
-              fontSize={11} 
-              fontWeight="bold"
-            />
-          </Bar>
+          {/* 先绘制半泡，后绘制整泡，这样整泡会显示在半泡上面 */}
           <Bar 
             dataKey="halfVolume" 
             name="半泡立方" 
@@ -408,12 +394,94 @@ export const InventoryFoamChart: React.FC<{ data: any[] }> = ({ data }) => {
             valueAccessor={(value) => value / 1e9}
           >
             <LabelList 
-              dataKey="halfVolume" 
               position="center" 
-              formatter={(value: number) => `${(value / 1e9).toFixed(2)}`} 
-              fill="white" 
-              fontSize={11} 
-              fontWeight="bold"
+              content={(props: any) => {
+                const { x, y, width, height, value, payload, index } = props;
+                // 尝试从 props 或 chartData 中获取完整的数据项
+                const dataItem = payload || (chartData[index] || {});
+                const volume = (value/1e9).toFixed(2);
+                const count = dataItem.halfCount || 0;
+                return (
+                  <g>
+                    {value > 0 && (
+                      <text
+                        x={x + width / 2}
+                        y={y + height / 2 - 10}
+                        fill="white"
+                        fontSize={11}
+                        fontWeight="bold"
+                        textAnchor="middle"
+                        dominantBaseline="middle"
+                      >
+                        {volume} m³
+                      </text>
+                    )}
+                    {count > 0 && (
+                      <text
+                        x={x + width / 2}
+                        y={y + height / 2 + 10}
+                        fill="white"
+                        fontSize={10}
+                        fontWeight="normal"
+                        textAnchor="middle"
+                        dominantBaseline="middle"
+                      >
+                        {count}个
+                      </text>
+                    )}
+                  </g>
+                );
+              }}
+            />
+          </Bar>
+          <Bar
+            dataKey="completeVolume" 
+            name="整泡立方" 
+            fill={COLORS.success} 
+            radius={[4, 4, 0, 0]} 
+            maxBarSize={40}
+            stackId="inventory"
+            valueAccessor={(value) => value / 1e9}
+          >
+            <LabelList 
+              position="center" 
+              content={(props: any) => {
+                const { x, y, width, height, value, payload, index } = props;
+                // 尝试从 props 或 chartData 中获取完整的数据项
+                const dataItem = payload || (chartData[index] || {});
+                const volume = (value/1e9).toFixed(2);
+                const count = dataItem.completeCount || 0;
+                return (
+                  <g>
+                    {value > 0 && (
+                      <text
+                        x={x + width / 2}
+                        y={y + height / 2 - 10}
+                        fill="white"
+                        fontSize={11}
+                        fontWeight="bold"
+                        textAnchor="middle"
+                        dominantBaseline="middle"
+                      >
+                        {volume} m³
+                      </text>
+                    )}
+                    {count > 0 && (
+                      <text
+                        x={x + width / 2}
+                        y={y + height / 2 + 10}
+                        fill="white"
+                        fontSize={10}
+                        fontWeight="normal"
+                        textAnchor="middle"
+                        dominantBaseline="middle"
+                      >
+                        {count}个
+                      </text>
+                    )}
+                  </g>
+                );
+              }}
             />
           </Bar>
         </BarChart>

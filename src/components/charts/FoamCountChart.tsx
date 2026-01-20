@@ -13,6 +13,8 @@ interface FoamCountChartProps {
 }
 
 export const FoamCountChart: React.FC<FoamCountChartProps> = ({ data }) => {
+  // 确保 data 是一个数组，并且过滤掉 totalCount 和 halfCount 都为0的数据项
+  const chartData = Array.isArray(data) ? data.filter(item => item.totalCount > 0 || item.halfCount > 0) : [];
   const CustomTooltip = ({ active, payload, label }: any) => {
     if (active && payload && payload.length) {
       const data = payload[0].payload;
@@ -37,7 +39,7 @@ export const FoamCountChart: React.FC<FoamCountChartProps> = ({ data }) => {
   return (
     <div className="w-full h-full">
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
+        <BarChart data={chartData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
 
           <XAxis 
             dataKey="foamType" 

@@ -13,6 +13,8 @@ interface InventoryCapacityChartProps {
 }
 
 export const InventoryCapacityChart: React.FC<InventoryCapacityChartProps> = ({ data }) => {
+  // 确保 data 是一个数组，并且过滤掉所有容量都为0的数据项
+  const chartData = Array.isArray(data) ? data.filter(item => item.totalCapacity > 0 || item.usedCapacity > 0 || item.availableCapacity > 0) : [];
   const CustomTooltip = ({ active, payload, label }: any) => {
     if (active && payload && payload.length) {
       const data = payload[0].payload;
@@ -37,7 +39,7 @@ export const InventoryCapacityChart: React.FC<InventoryCapacityChartProps> = ({ 
   return (
     <div className="w-full h-full">
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
+        <BarChart data={chartData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
           <XAxis 
             dataKey="category" 
