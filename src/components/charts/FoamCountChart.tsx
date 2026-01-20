@@ -13,8 +13,15 @@ interface FoamCountChartProps {
 }
 
 export const FoamCountChart: React.FC<FoamCountChartProps> = ({ data }) => {
-  // 确保 data 是一个数组，并且过滤掉 totalCount 和 halfCount 都为0的数据项
-  const chartData = Array.isArray(data) ? data.filter(item => item.totalCount > 0 || item.halfCount > 0) : [];
+  // 确保 data 是一个数组，并且过滤掉：
+  // 1. totalCount 和 halfCount 都为0的数据项
+  // 2. 海绵类型字符串为空的数据项
+  // 3. 海绵类型字符串值为 "CN" 的数据项
+  const chartData = Array.isArray(data) ? data.filter(item => 
+    (item.totalCount > 0 || item.halfCount > 0) && 
+    item.foamType !== '' && 
+    item.foamType !== 'CN'
+  ) : [];
   const CustomTooltip = ({ active, payload, label }: any) => {
     if (active && payload && payload.length) {
       const data = payload[0].payload;

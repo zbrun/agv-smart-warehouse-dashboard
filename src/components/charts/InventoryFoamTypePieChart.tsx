@@ -90,7 +90,7 @@ export const InventoryFoamTypePieChart: React.FC<{ data: any[] }> = ({ data }) =
         color: COLORS[index % COLORS.length]
       };
     })
-    .filter(item => item.value > 0 && item.percentage > 0); // 过滤掉值为0或百分比为0的数据项
+    .filter(item => item.value > 0 && item.name !== '' && item.name !== 'CN'); // 过滤掉值为0、百分比为0、类型为空或类型为CN的数据项
 
   // 自定义饼图标签
   const renderCustomizedLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, percent, index, name, value }: any) => {
