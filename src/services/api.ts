@@ -135,7 +135,7 @@ export const fetchCarReportData = async (): Promise<ParsedCarReportData> => {
 export const fetchFoamCurrentData = async (): Promise<FoamCurrentData> => {
   try {
     
-    const response = await fetch("http://192.168.2.8:8011/v1/report/invSum?dataType=current");
+    const response = await fetch("/v1/report/invSum?dataType=current");
     const data: FoamCurrentResponse = await response.json();
     if (data.eid === 0) {
        const currenData: FoamCurrentData = data.data;
@@ -162,7 +162,7 @@ export const fetchFoamCurrentData = async (): Promise<FoamCurrentData> => {
 export const fetchFoamConsumeData = async (): Promise<FoamConsumeData> => {
   try {
     
-    const response = await fetch("http://192.168.2.8:8011/v1/report/invSum?dataType=consume");
+    const response = await fetch("/v1/report/invSum?dataType=consume");
     
     // 检查响应是否成功
     if (!response.ok) {
