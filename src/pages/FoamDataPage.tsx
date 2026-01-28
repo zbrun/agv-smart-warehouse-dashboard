@@ -130,16 +130,16 @@ export const FoamDataPage: React.FC = () => {
             headerAction={
               <div className="flex items-end gap-1 text-xs">
                 <div className="px-2 py-1 rounded">
-                  <span className="text-slate-400">总体积:</span>
+                  <span className="text-slate-400">总消耗体积:</span>
                   <span className="text-white font-bold ml-1">{(foamVolumeData.day.count.totalVolum / 1e9).toFixed(2)} m³</span>
                 </div>
                 <div className="px-2 py-1 rounded">
-                  <span className="text-slate-400">整泡体积:</span>
-                  <span className="text-white font-bold ml-1">{(foamVolumeData.day.count.totalCompleteVolum / 1e9).toFixed(2)} m³</span>
+                  <span className="text-slate-400">半泡消耗体积:</span>
+                  <span className="text-white font-bold ml-1">{(foamVolumeData.day.count.totalHalfVolume / 1e9).toFixed(2)} m³</span>
                 </div>
                 <div className="px-2 py-1 rounded">
-                  <span className="text-slate-400">半泡体积:</span>
-                  <span className="text-white font-bold ml-1">{(foamVolumeData.day.count.totalHalfVolume / 1e9).toFixed(2)} m³</span>
+                  <span className="text-slate-400">半泡消耗数量:</span>
+                  <span className="text-white font-bold ml-1">{foamVolumeData.day.count.totalHalfCount} 个</span>
                 </div>
               </div>
             }
@@ -148,7 +148,7 @@ export const FoamDataPage: React.FC = () => {
             <FoamVolumeChart data={foamVolumeData.day.list} type="day"/>
           </Card>
         </div>
-        {/* 左侧卡片2 */}
+        {/* 左侧卡3 */}
         <div className="flex-[1] min-h-0">
           <Card 
             title="绵种月度用量" 
@@ -156,16 +156,16 @@ export const FoamDataPage: React.FC = () => {
             headerAction={
               <div className="flex  items-end gap-1 text-xs">
                 <div className="px-2 py-1 rounded">
-                  <span className="text-slate-400">总体积:</span>
+                  <span className="text-slate-400">总消耗体积:</span>
                   <span className="text-white font-bold ml-1">{(foamVolumeData.month.count.totalVolum / 1e9).toFixed(2)} m³</span>
                 </div>
                 <div className="px-2 py-1 rounded">
-                  <span className="text-slate-400">整泡体积:</span>
-                  <span className="text-white font-bold ml-1">{(foamVolumeData.month.count.totalCompleteVolum / 1e9).toFixed(2)} m³</span>
+                  <span className="text-slate-400">半泡消耗体积:</span>
+                  <span className="text-white font-bold ml-1">{(foamVolumeData.month.count.totalHalfVolume / 1e9).toFixed(2)} m³</span>
                 </div>
                 <div className="px-2 py-1 rounded">
-                  <span className="text-slate-400">半泡体积:</span>
-                  <span className="text-white font-bold ml-1">{(foamVolumeData.month.count.totalHalfVolume / 1e9).toFixed(2)} m³</span>
+                  <span className="text-slate-400">半泡消耗数量:</span>
+                  <span className="text-white font-bold ml-1">{foamVolumeData.month.count.totalHalfCount} 个</span>
                 </div>
               </div>
             }

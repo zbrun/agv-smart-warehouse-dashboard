@@ -22,7 +22,7 @@ export const FoamVolumeChart: React.FC<FoamVolumeChartProps> = ({ data, type }) 
   // 2. 海绵类型字符串为空的数据项
   // 3. 海绵类型字符串值为 "CN" 的数据项
   const chartData = Array.isArray(data) ? data.filter(item => 
-    item.completeVolume > 0 && 
+    item.totalVolume > 0 && 
     item.type !== '' && 
     item.type !== 'CN'
   ) : [];
@@ -37,13 +37,13 @@ export const FoamVolumeChart: React.FC<FoamVolumeChartProps> = ({ data, type }) 
         <div className="bg-slate-800 border border-slate-600 rounded-lg p-3 shadow-lg">
           <p className="text-cyan-400 font-medium">{`${label}`}</p>
           <p className="text-white">
-            {`总体积: ${((data.completeVolume + data.halfVolume) / 1e9).toFixed(2)} m³`}
-          </p>
-          <p className="text-white">
-            {`整泡体积: ${(data.completeVolume / 1e9).toFixed(2)} m³`}
+            {`总体积: ${(data.totalVolume / 1e9).toFixed(2)} m³`}
           </p>
           <p className="text-white">
             {`半泡体积: ${(data.halfVolume / 1e9).toFixed(2)} m³`}
+          </p>
+          <p className="text-white">
+            {`半泡个数: ${data.halfcount} 个`}
           </p>
         </div>
       );
@@ -68,7 +68,7 @@ export const FoamVolumeChart: React.FC<FoamVolumeChartProps> = ({ data, type }) 
          
           <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(255, 255, 255, 0.05)' }} />
           <Bar 
-            dataKey="completeVolume" 
+            dataKey="totalVolume" 
             name="总立方"
             fill={barColor} 
             radius={[4, 4, 0, 0]}
@@ -76,7 +76,7 @@ export const FoamVolumeChart: React.FC<FoamVolumeChartProps> = ({ data, type }) 
             valueAccessor={(value) => value / 1e9}
           >
             <LabelList 
-              dataKey="completeVolume" 
+              dataKey="totalVolume" 
               position="top" 
               fill="#94a3b8" 
               fontSize={12} 
