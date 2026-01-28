@@ -22,9 +22,9 @@ export const FoamVolumeChart: React.FC<FoamVolumeChartProps> = ({ data, type }) 
   // 2. 海绵类型字符串为空的数据项
   // 3. 海绵类型字符串值为 "CN" 的数据项
   const chartData = Array.isArray(data) ? data.filter(item => 
-    item.totalVolume > 0 && 
-    item.foamType !== '' && 
-    item.foamType !== 'CN'
+    item.completeVolume > 0 && 
+    item.type !== '' && 
+    item.type !== 'CN'
   ) : [];
   
   // 计算总体积、半泡体积和整泡体积的总和

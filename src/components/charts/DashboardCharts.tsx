@@ -151,11 +151,6 @@ export const DeviceStatusChart: React.FC<{ data: Record<string, PosFoam[]>}> = (
       value: foam,
     };
   });
-
-  //统计chartData每个位置value.length=0 为空仓， =1 为半仓，>1 为满仓
-  const emptyCount = chartData.filter(item => item.value.length === 0).length;
-  const halfCount = chartData.filter(item => item.value.length === 1).length;
-  const fullCount = chartData.filter(item => item.value.length > 1).length;
   // 构建最终数据
   const finalData = [
     { name: '空仓', value: 10 },
@@ -349,8 +344,15 @@ export const CarTaskTrendChart: React.FC<{ data: ChartDataPoint[] }> = ({ data }
 
 // --- 7. 库存绵种 (柱状图) ---
 export const InventoryFoamChart: React.FC<{ data: any[] }> = ({ data }) => {
-  // 确保 data 是一个数组，并且过滤掉 completeVolume 和 halfVolume 都为0的数据项
-  const chartData = Array.isArray(data) ? data.filter(item => item.completeVolume > 0) : [];
+  // 确保 data 是一个数组，并且过滤掉：
+  // 1. completeVolume 和 halfVolume 都为0的数据项
+  // 2. 海绵类型字符串为空的数据项
+  // 3. 海绵类型字符串值为 "CN" 的数据项
+  const chartData = Array.isArray(data) ? data.filter(item => 
+    (item.completeVolume > 0 || item.halfVolume > 0) && 
+    item.type !== '' && 
+    item.type !== 'CN'
+  ) : [];
   console.log("chartData",chartData)
   const CustomTooltip = ({ active, payload, label }: any) => {
     if (active && payload && payload.length) {
