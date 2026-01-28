@@ -75,12 +75,12 @@ const COLORS = [
 // --- 绵种占比饼图组件 ---
 export const InventoryFoamTypePieChart: React.FC<{ data: any[] }> = ({ data }) => {
   // 计算总体积
-  const totalVolume = data.reduce((sum, item) => sum + (item.completeVolume / 1e9), 0);
+  const totalVolume = data.reduce((sum, item) => sum + (item.totalVolume / 1e9), 0);
   
   // 准备饼图数据
   const pieData = data
     .map((item, index) => {
-      const volume = item.completeVolume / 1e9;
+      const volume = item.totalVolume / 1e9;
       const percentage = totalVolume > 0 ? Math.round((volume / totalVolume) * 100) : 0;
       return {
         name: item.type,
