@@ -28,7 +28,7 @@ export const FoamVolumeChart: React.FC<FoamVolumeChartProps> = ({ data, type }) 
   ) : [];
   
   // 计算总体积、半泡体积和整泡体积的总和
-  console.log("data",chartData);
+  console.log("FoamVolumeChartdata",chartData);
 
   const CustomTooltip = ({ active, payload, label }: any) => {
     if (active && payload && payload.length) {

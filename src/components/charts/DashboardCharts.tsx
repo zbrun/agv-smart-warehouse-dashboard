@@ -258,7 +258,7 @@ export const VehicleComparisonChart: React.FC<{ data: ChartDataPoint[] }> = ({ d
   </ResponsiveContainer>
 );
 
-// --- 5. Storage / Inventory Radial Chart ---
+//饼图
 export const InventoryRadialChart: React.FC<{ data: Record<string, PosFoam[]> }> = ({ data }) => {
    const total =140;
    let used = 0;
@@ -304,8 +304,7 @@ export const InventoryRadialChart: React.FC<{ data: Record<string, PosFoam[]> }>
     </div>
   )
 };
-
-// --- 6. AGV Historical Task Trend Line Chart ---
+//饼图
 export const CarTaskTrendChart: React.FC<{ data: ChartDataPoint[] }> = ({ data }) => (
   <ResponsiveContainer width="100%" height="100%">
     <LineChart data={data} margin={{ top: 20, right: 20, left: -20, bottom: 0 }}>
@@ -342,7 +341,7 @@ export const CarTaskTrendChart: React.FC<{ data: ChartDataPoint[] }> = ({ data }
 
 
 
-// --- 7. 库存绵种 (柱状图) ---
+// --- 当前库存绵种 (柱状图) ---
 export const InventoryFoamChart: React.FC<{ data: any[] }> = ({ data }) => {
   // 确保 data 是一个数组，并且过滤掉：
   // 1. completeVolume 和 halfVolume 都为0的数据项
@@ -353,7 +352,7 @@ export const InventoryFoamChart: React.FC<{ data: any[] }> = ({ data }) => {
     item.type !== '' && 
     item.type !== 'CN'
   ) : [];
-  console.log("chartData",chartData)
+  console.log("当前库存绵种",chartData)
   const CustomTooltip = ({ active, payload, label }: any) => {
     if (active && payload && payload.length) {
       const data = payload[0].payload;

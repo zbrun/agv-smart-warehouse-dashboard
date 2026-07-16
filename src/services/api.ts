@@ -105,12 +105,12 @@ interface ParsedCarReportData {
   avgFaultDurationMinutes: number;
   totalOnlineDays: number;
 }
-
+const API_BASE_URL = import.meta.env.VITE_API_URL || '';
 // Fetch car report data from API
 export const fetchCarReportData = async (): Promise<ParsedCarReportData> => {
   try {
     
-    const response = await fetch("/v1/car/carreport");
+    const response = await fetch(`${API_BASE_URL}/v1/car/carreport`);
     if (!response.ok) {
       throw new Error(`API request failed with status: ${response.status}`);
     }
@@ -135,7 +135,7 @@ export const fetchCarReportData = async (): Promise<ParsedCarReportData> => {
 export const fetchFoamCurrentData = async (): Promise<FoamCurrentData> => {
   try {
     
-    const response = await fetch("/v1/report/invSum?dataType=current");
+    const response = await fetch(`${API_BASE_URL}/v1/report/invSum?dataType=current`);
     const data: FoamCurrentResponse = await response.json();
     if (data.eid === 0) {
        const currenData: FoamCurrentData = data.data;
@@ -162,7 +162,7 @@ export const fetchFoamCurrentData = async (): Promise<FoamCurrentData> => {
 export const fetchFoamConsumeData = async (): Promise<FoamConsumeData> => {
   try {
     
-    const response = await fetch("/v1/report/invSum?dataType=consume");
+    const response = await fetch(`${API_BASE_URL}/v1/report/invSum?dataType=consume`);
     
     // 检查响应是否成功
     if (!response.ok) {
