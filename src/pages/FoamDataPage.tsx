@@ -3,15 +3,9 @@ import { Card } from '../components/Card';
 import { InventoryFoamChart } from '../components/charts/DashboardCharts';
 import { FoamVolumeChart } from '../components/charts/FoamVolumeChart';
 import InventoryFoamTypePieChart from '../components/charts/InventoryFoamTypePieChart';
-import { fetchFoamCurrentData,FoamCurrentData,fetchFoamConsumeData,FoamConsumeData } from '../services/api';
+import { fetchFoamCurrentData, FoamCurrentData, fetchFoamConsumeData, FoamConsumeData } from '../services/api';
 
 export const FoamDataPage: React.FC = () => {
-  const [apiData, setApiData] = useState<{
-    inventory: Record<string, any[]>;
-  }>({
-    inventory: {}
-  });
-  
   const [foamVolumeData, setFoamVolumeData] = useState<FoamConsumeData>({
     day: {
       list: [],
@@ -30,7 +24,6 @@ export const FoamDataPage: React.FC = () => {
       }
     }
   });
-  const [foamCountData, setFoamCountData] = useState<any[]>([]);
   const [inventoryFoamData, setInventoryFoamData] = useState<FoamCurrentData>({
     list: [],
     count: {

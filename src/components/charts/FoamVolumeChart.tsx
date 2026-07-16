@@ -2,10 +2,11 @@ import React from 'react';
 import { BarChart, Bar, XAxis, Tooltip, ResponsiveContainer, LabelList,CartesianGrid, Cell } from 'recharts';
 
 interface FoamVolumeData {
-  foamType: string;
+  type: string;
   totalVolume: number;
   fullVolume: number;
   halfVolume: number;
+  halfCount: number;
 }
 
 interface FoamVolumeChartProps {
@@ -43,7 +44,7 @@ export const FoamVolumeChart: React.FC<FoamVolumeChartProps> = ({ data, type }) 
             {`半泡体积: ${(data.halfVolume / 1e9).toFixed(2)} m³`}
           </p>
           <p className="text-white">
-            {`半泡个数: ${data.halfcount} 个`}
+            {`半泡个数: ${data.halfCount} 个`}
           </p>
         </div>
       );

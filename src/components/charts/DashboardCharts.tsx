@@ -69,7 +69,7 @@ export const PosBoundChart: React.FC<{ data: Record<string, PosFoam[]> }> = ({ d
     posIndex++;
   }
   //posArray index为横轴，posArray对应的数组每个ftname的长度为纵轴
-  function buildStackedData(posArray) {
+  function buildStackedData(posArray: any[][]) {
     return posArray.map(function (group, index) {
       var row = {
         station: index // X 轴：工位 index
