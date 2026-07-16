@@ -30,7 +30,6 @@ export const FoamDataPage: React.FC = () => {
       }
     }
   });
-  const [foamCountData, setFoamCountData] = useState<any[]>([]);
   const [inventoryFoamData, setInventoryFoamData] = useState<FoamCurrentData>({
     list: [],
     count: {

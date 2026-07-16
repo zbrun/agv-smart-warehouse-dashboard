@@ -74,24 +74,29 @@ const COLORS = [
 
 // --- 绵种占比饼图组件 ---
 export const InventoryFoamTypePieChart: React.FC<{ data: any[] }> = ({ data }) => {
+  // 判断数据来源：有 totalVolume 字段为 consume 数据，否则为 current 数据用 completeVolume
+  const hasTotalVolume = data.length > 0 && data.some(item => item.totalVolume !== undefined);
+
   // 计算总体积
-  console.log("饼图数据",data);
-  const totalVolume = data.reduce((sum, item) => sum + (item.totalVolume / 1e9), 0);
-  
+  const totalVolume = data.reduce((sum, item) => {
+    const vol = hasTotalVolume ? (item.totalVolume ?? 0) : (item.completeVolume ?? 0);
+    return sum + vol / 1e9;
+  }, 0);
+
   // 准备饼图数据
   const pieData = data
     .map((item, index) => {
-      const volume = item.totalVolume / 1e9;
+      const volume = (hasTotalVolume ? (item.totalVolume ?? 0) : (item.completeVolume ?? 0)) / 1e9;
       const percentage = totalVolume > 0 ? Math.round((volume / totalVolume) * 100) : 0;
       return {
         name: item.type,
         value: volume,
         percentage,
-        count: item.completeCount,
+        count: item.completeCount ?? 0,
         color: COLORS[index % COLORS.length]
       };
     })
-    .filter(item => item.value > 0 && item.name !== '' && item.name !== 'CN'); // 过滤掉值为0、百分比为0、类型为空或类型为CN的数据项
+    .filter(item => item.value > 0 && item.name !== '' && item.name !== 'CN');
 
   // 自定义饼图标签
   const renderCustomizedLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, percent, index, name, value }: any) => {
