@@ -24,7 +24,7 @@ const KpiCard: React.FC<{
     </div>
 );
 
-export const TopKpis: React.FC<{ total: number; finish: number; errtotal?: number; connect: number; run: number }> = ({ total, finish, errtotal, connect, run }) => {
+export const TopKpis: React.FC<{ total: number; finish: number; error: number; errtotal?: number; avgday: number; connect: number; run: number }> = ({ total, finish,errtotal , connect, run }) => {
     // 计算完成率
     const completionRate = total > 0 ? Math.round((finish / total) * 100) : 0;
     
@@ -35,7 +35,7 @@ export const TopKpis: React.FC<{ total: number; finish: number; errtotal?: numbe
         if (total === 0) return 0;
         
         const completionRatio = finish / total;
-        const errorRatio = (errtotal ?? 0) / total;
+        const errorRatio = errtotal / total;
         
         // 计算运行时长/在线时长比值（确保在0-1之间）
         const operationalRatio = connect > 0 ? Math.min(1, run / connect) : 0;

@@ -19,7 +19,7 @@ export const DashboardPage: React.FC = () => {
     finish: number;
     weekly: ChartDataPoint[];
     daily: ChartDataPoint[];
-    inventory: Record<string, PosFoam[]>;
+    deviceStatus: ChartDataPoint[];
     connect: number;
     run: number;
     charge: number;
@@ -32,6 +32,7 @@ export const DashboardPage: React.FC = () => {
     weekly: [],
     daily: [],
     inventory: {},
+    deviceStatus: [],
     connect: 10000,
     run: 0,
     charge: 0,

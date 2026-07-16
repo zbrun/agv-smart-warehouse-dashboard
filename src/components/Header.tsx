@@ -1,13 +1,26 @@
 import React, { useState, useEffect } from 'react';
-import { MonitorCheck } from 'lucide-react';
+import { MonitorCheck, BarChart3, Database } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
 
 export const Header: React.FC = () => {
   const [time, setTime] = useState(new Date());
+  const location = useLocation();
 
   useEffect(() => {
     const timer = setInterval(() => setTime(new Date()), 1000);
     return () => clearInterval(timer);
   }, []);
+
+  const navItems = [
+    { path: '/', label: '库存数据', icon: BarChart3 },
+  ];
+
+  const isActivePath = (path: string) => {
+    if (path === '/') {
+      return location.pathname === '/';
+    }
+    return location.pathname.startsWith(path);
+  };
 
   return (
     <header className="relative h-22 flex-none flex items-center justify-between px-6 bg-slate-900 border-b border-slate-800 shadow-[0_4px_20px_rgba(0,0,0,0.5)] z-50">
@@ -19,7 +32,7 @@ export const Header: React.FC = () => {
 
       <div className="flex items-center gap-4">
         <div className="p-2">
-           <img src="/image/logo.png" className="w-10 h-10" alt="Logo" />
+           <img src="/image/logo.png" className="w-10 h-10" />
         </div>
         <div>
           <h1 className="text-xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-white to-cyan-400 uppercase">
@@ -28,6 +41,29 @@ export const Header: React.FC = () => {
           <p className="text-[10px] text-slate-400 tracking-widest">WCS 中央监控大屏</p>
         </div>
       </div>
+
+      {/* Navigation Menu */}
+      {/* <div className="flex items-center gap-1">
+        {navItems.map((item) => {
+          const Icon = item.icon;
+          const isActive = isActivePath(item.path);
+          
+          return (
+            <Link
+              key={item.path}
+              to={item.path}
+              className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-all duration-200 ${
+                isActive 
+                  ? 'bg-cyan-500/20 text-cyan-400 border border-cyan-500/30' 
+                  : 'text-slate-400 hover:text-white hover:bg-slate-800/50'
+              }`}
+            >
+              <Icon size={16} />
+              <span className="text-sm font-medium">{item.label}</span>
+            </Link>
+          );
+        })}
+      </div> */}
 
       <div className="flex items-center gap-6">
          <div className="flex flex-col items-end">
