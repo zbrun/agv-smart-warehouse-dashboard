@@ -1,9 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { MonitorCheck, BarChart3, Database } from 'lucide-react';
+import { MonitorCheck, BarChart3, Database, Download } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
+import { ExportModal } from './ExportModal';
 
 export const Header: React.FC = () => {
   const [time, setTime] = useState(new Date());
+  // 控制导出弹窗的显示状态
+  const [exportOpen, setExportOpen] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
@@ -72,6 +75,13 @@ export const Header: React.FC = () => {
                 <span>系统正常运行</span>
              </div>
          </div>
+         <button
+           onClick={() => setExportOpen(true)}
+           className="flex items-center gap-2 text-cyan-400 text-xs font-bold bg-cyan-900/20 px-3 py-2 rounded-lg border border-cyan-500/20 hover:bg-cyan-900/40 hover:border-cyan-500/40 transition-colors"
+         >
+           <Download size={14} />
+           <span>导出</span>
+         </button>
          <div className="text-right">
           <div className="text-2xl font-mono font-bold text-white leading-none">
             {time.toLocaleTimeString('zh-CN', { hour12: false })}
@@ -81,6 +91,7 @@ export const Header: React.FC = () => {
           </div>
         </div>
       </div>
+      <ExportModal open={exportOpen} onClose={() => setExportOpen(false)} />
     </header>
   );
 };

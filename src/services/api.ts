@@ -105,6 +105,43 @@ interface ParsedCarReportData {
   avgFaultDurationMinutes: number;
   totalOnlineDays: number;
 }
+export interface ExportAllListItem {
+  type: string;
+  day_in_vol: number;
+  day_in_count: number;
+  day_used_count: number;
+  day_used_vol: number;
+  month_in_vol: number;
+  month_in_count: number;
+  month_used_count: number;
+  month_used_vol: number;
+  half_now_count: number;
+  half_now_vol: number;
+  complete_now_count: number;
+  complete_now_vol: number;
+}
+
+export interface ExportRailpos {
+  name: string;
+  used_vol: number;
+  used_count: number;
+}
+
+export interface ExportRailposListItem {
+  type: string;
+  railpos: ExportRailpos[];
+}
+
+export interface ExportCsvData {
+  all_list: ExportAllListItem[];
+  railpos_list: ExportRailposListItem[];
+}
+
+interface ExportCsvResponse {
+  eid: number;
+  data: ExportCsvData;
+}
+
 const API_BASE_URL = import.meta.env.VITE_API_URL || '';
 // Fetch car report data from API
 export const fetchCarReportData = async (): Promise<ParsedCarReportData> => {
@@ -216,4 +253,19 @@ export const fetchFoamConsumeData = async (): Promise<FoamConsumeData> => {
         }
     };
   }
+};
+
+// 获取导出报表数据，begin/end 为秒级 Unix 时间戳
+export const fetchExportCsvData = async (begin: number, end: number): Promise<ExportCsvData> => {
+  const response = await fetch(`${API_BASE_URL}/v1/report/exportcsv?begin=${begin}&end=${end}`);
+  if (!response.ok) {
+    throw new Error(`HTTP error! status: ${response.status}`);
+  }
+
+  const data: ExportCsvResponse = await response.json();
+  if (data.eid !== 0 || !data.data) {
+    throw new Error('接口返回异常');
+  }
+
+  return data.data;
 };
